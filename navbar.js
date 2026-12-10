@@ -25,8 +25,8 @@ class NavBar extends HTMLElement {
             <a href="actualités.html">Actualités</a>
             <a href="Tarifs.html">Tarifs</a>
             <a href="Partenaires.html">Partenaires</a>
-            <a href="https://framateam.org/fablab-lannion/channels/town-square" target="_blank" rel="noopener noreferrer">discutons !</a>
-            <a href="https://wiki.fablab-lannion.org/" target="_blank" rel="noopener noreferrer">Wiki</a>
+            <a href="https://framateam.org/fablab-lannion/channels/town-square" target="_blank" rel="noopener noreferrer" class="lien-externe">Discutons !<span class="sr-only"> (nouvel onglet)</span></a>
+            <a href="https://wiki.fablab-lannion.org/" target="_blank" rel="noopener noreferrer" class="lien-externe">Wiki<span class="sr-only"> (nouvel onglet)</span></a>
             <div class="nav-theme-row" id="mobile-theme-row">
               <span class="nav-theme-label" id="mobile-theme-label">Mode sombre</span>
               <button id="mobile-theme-toggle" class="pill-switch" aria-label="Changer de thème">

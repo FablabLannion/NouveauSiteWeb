@@ -1,158 +1,196 @@
 /* =========================================================
-   FABLAB LANNION — THÈME UNIQUE AVEC VARIABLES CSS
-   Comme GitHub : data-theme="dark" | data-theme="light"
-   + @media prefers-color-scheme pour le défaut système
+   FABLAB LANNION — VARIABLES CSS
+   1. Palette de la charte (--color-*) : seule source de couleurs.
+   2. Variables de rôle (--bg, --text, --link, --focus-color…)
+      par thème : data-theme="dark" | data-theme="light"
+      (posé par navbar.js) + prefers-color-scheme si pas de JS.
+   Contrastes WCAG calculés (texte ≥ 4.5:1, UI/focus ≥ 3:1) :
+   voir context/charte-graphique.md.
 ========================================================= */
 
-/* ── Variables thème sombre (défaut) ── */
+/* ── 1. Palette ── */
+:root {
+  /* Couleurs du logo (charte) */
+  --color-violet:  #9e4ba8;
+  --color-bleu:    #3b89a8;
+  --color-ardoise: #394c53;
+  --color-vert:    #73a841;
+
+  /* Déclinaisons pour le texte (validées en contraste) */
+  --color-violet-fonce: #7e3888; /* texte/fond sur clair, blanc dessus 7.48:1 */
+  --color-violet-clair: #cf8fd8; /* texte sur fond sombre */
+  --color-violet-50:    #f6eef7;
+  --color-violet-200:   #e2c9e6;
+  --color-bleu-fonce:   #2b6c86; /* texte bleu sur fond clair 5.85:1 */
+  --color-bleu-clair:   #6fb6d3; /* liens sur fond sombre 7.89:1 */
+  --color-vert-clair:   #a8d27e; /* texte vert sur ardoise 5.22:1 */
+
+  /* Neutres dérivés de l'ardoise */
+  --color-blanc:       #ffffff;
+  --color-ardoise-50:  #f3f6f7;
+  --color-ardoise-100: #e9eff1;
+  --color-ardoise-200: #d5dfe2;
+  --color-ardoise-300: #c5d1d5;
+  --color-ardoise-400: #adbcc1;
+  --color-ardoise-500: #9aabb1;
+  --color-ardoise-600: #56676d;
+  --color-ardoise-700: #4f6168;
+  --color-ardoise-850: #1d292d;
+  --color-ardoise-900: #172225;
+  --color-ardoise-950: #11191c;
+
+  /* Polices : seules variables à utiliser (jamais de font-family en dur).
+     Valeurs par défaut = police système ; fonts.css peut les surcharger. */
+  --font-systeme: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-titres: var(--font-systeme);
+  --font-texte: var(--font-systeme);
+  --espacement-titres: normal; /* fonts.css l'ajuste à la police choisie */
+}
+
+/* ── 2a. Thème sombre (défaut) ── */
 :root,
 [data-theme="dark"] {
-  --bg:          #050816;
-  --bg-alt:      #0b1120;
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-card-2:   rgba(255,255,255,0.05);
-  --border:      rgba(255,255,255,0.08);
-  --border-2:    rgba(255,255,255,0.06);
-  --text:        #e2e8f0;
-  --text-2:      #b4c2d4;
-  --text-3:      #94a3b8;
-  --text-muted:  #64748b;
-  --heading:     #ffffff;
-  --link:        #60a5fa;
-  --navbar-bg:   rgba(5,8,22,0.65);
-  --navbar-menu: rgba(5,8,22,0.97);
-  --footer-bg:   #050816;
-  --footer-border: rgba(255,255,255,0.08);
-  --scrollbar-track: #050816;
-  --scrollbar-thumb: #1e3a8a;
-  --machine-img-bg: #111827;
-  --machine-img-border: rgba(255,255,255,0.08);
-  --portfolio-bg: #0b1120;
-  --services-bg: #050816;
+  --bg:          var(--color-ardoise-950);
+  --bg-alt:      var(--color-ardoise-900);
+  --bg-card:     var(--color-ardoise-850);
+  --bg-card-2:   var(--color-ardoise-900);
+  --border:      rgba(255,255,255,0.12);
+  --border-2:    rgba(255,255,255,0.08);
+  --text:        var(--color-ardoise-100);  /* 15.3:1 */
+  --text-2:      var(--color-ardoise-300);  /* 10.4:1 sur bg-alt */
+  --text-3:      var(--color-ardoise-400);  /* 7.6:1 sur carte */
+  --text-muted:  var(--color-ardoise-500);  /* 6.3:1 sur carte */
+  --heading:     var(--color-blanc);
+  --link:        var(--color-bleu-clair);   /* 6.6:1 sur carte */
+  --navbar-bg:   rgba(17,25,28,0.85);
+  --navbar-menu: rgba(17,25,28,0.97);
+  --footer-bg:   var(--color-ardoise-950);
+  --footer-border: rgba(255,255,255,0.12);
+  --scrollbar-track: var(--color-ardoise-950);
+  --scrollbar-thumb: var(--color-ardoise);
+  --machine-img-bg: var(--color-ardoise-900);
+  --machine-img-border: rgba(255,255,255,0.12);
+  --portfolio-bg: var(--color-ardoise-900);
+  --services-bg: var(--color-ardoise-950);
   --tarif-header-bg: rgba(255,255,255,0.05);
   --tarif-note-bg: rgba(255,255,255,0.03);
-  --tarif-note-border: rgba(255,255,255,0.06);
+  --tarif-note-border: rgba(255,255,255,0.08);
   --tarif-note-color: var(--text-2);
-  --adhesion-cta-bg: linear-gradient(to right,#60a5fa,#2563eb);
-  --adhesion-cta-shadow: rgba(37,99,235,0.4);
-  --prix-color: linear-gradient(to right,#fff,#60a5fa);
+  --adhesion-cta-bg: var(--color-violet-fonce); /* blanc dessus 7.48:1 */
+  --adhesion-cta-shadow: rgba(126,56,136,0.4);
+  --prix-color: linear-gradient(to right, var(--color-blanc), var(--color-bleu-clair));
   --prix-fill: transparent;
-  --focus-color: #60a5fa;
-  --hero-gradient: rgba(5,8,22,0.75), rgba(5,8,22,0.85);
-  --hero-tarifs: rgba(5,8,22,0.8), rgba(5,8,22,0.9);
-  --h1-gradient: linear-gradient(to right,#ffffff,#60a5fa);
-  --blog-date-gradient: linear-gradient(to bottom,#fff,#60a5fa);
+  --focus-color: var(--color-vert);           /* 5.3:1 sur carte */
+  --hero-gradient: rgba(17,25,28,0.8), rgba(17,25,28,0.9);
+  --hero-tarifs: rgba(17,25,28,0.8), rgba(17,25,28,0.9);
+  --h1-gradient: linear-gradient(to right, var(--color-blanc), var(--color-bleu-clair));
+  --blog-date-gradient: linear-gradient(to bottom, var(--color-blanc), var(--color-bleu-clair));
   --blog-date-fill: transparent;
-  --blog-month-color: #b4c2d4;
-  --blog-link: #60a5fa;
-  --card-hover-border: rgba(96,165,250,0.4);
-  --card-hover-shadow: rgba(37,99,235,0.15);
-  /* Toggle */
-  --pill-track-bg: #0d1f3c;
-  --pill-track-border: #1e3a5f;
-  --pill-thumb-bg: #0079c9;
-  --pill-thumb-x: 0px;
-  --pill-icon: "🌙";
+  --blog-month-color: var(--text-2);
+  --blog-link: var(--color-bleu-clair);
+  --card-hover-border: rgba(111,182,211,0.4);
+  --card-hover-shadow: rgba(59,137,168,0.15);
+  /* Bascule de thème */
+  --pill-track-bg: var(--color-ardoise-900);
+  --pill-track-border: var(--color-bleu);     /* 4.1:1 */
+  --pill-thumb-bg: var(--color-bleu);
 }
 
-/* ── Variables thème clair ── */
+/* ── 2b. Thème clair ──
+   ⚠ Bloc dupliqué dans le @media ci-dessous : garder les deux identiques. */
 [data-theme="light"] {
-  --bg:          #ffffff;
-  --bg-alt:      #f9fafb;
-  --bg-card:     #ffffff;
-  --bg-card-2:   #f3f4f6;
-  --border:      #e5e7eb;
-  --border-2:    #f3f4f6;
-  --text:        #111827;
-  --text-2:      #374151;
-  --text-3:      #6b7280;
-  --text-muted:  #6b7280;
-  --heading:     #111827;
-  --link:        #2563eb;
-  --navbar-bg:   rgba(255,255,255,0.88);
+  --bg:          var(--color-blanc);
+  --bg-alt:      var(--color-ardoise-50);
+  --bg-card:     var(--color-blanc);
+  --bg-card-2:   var(--color-ardoise-50);
+  --border:      var(--color-ardoise-200);
+  --border-2:    var(--color-ardoise-100);
+  --text:        var(--color-ardoise);      /* 9:1 */
+  --text-2:      var(--color-ardoise);
+  --text-3:      var(--color-ardoise-700);  /* 5.6:1 sur ardoise-100 */
+  --text-muted:  var(--color-ardoise-600);  /* 5.4:1 sur bg-alt */
+  --heading:     var(--color-ardoise);
+  --link:        var(--color-violet);       /* 4.8:1 sur bg-alt */
+  --navbar-bg:   rgba(255,255,255,0.9);
   --navbar-menu: rgba(255,255,255,0.97);
-  --footer-bg:   #f9fafb;
-  --footer-border: #e5e7eb;
-  --scrollbar-track: #f3f4f6;
-  --scrollbar-thumb: #d1d5db;
-  --machine-img-bg: #f3f4f6;
-  --machine-img-border: #e5e7eb;
-  --portfolio-bg: #f9fafb;
-  --services-bg: #f9fafb;
-  --tarif-header-bg: #f3f4f6;
-  --tarif-note-bg: #eff6ff;
-  --tarif-note-border: #bfdbfe;
-  --tarif-note-color: #1d4ed8;
-  --adhesion-cta-bg: #111827;
-  --adhesion-cta-shadow: rgba(17,24,39,0.18);
-  --prix-color: #2563eb;
-  --prix-fill: #2563eb;
-  --focus-color: #2563eb;
-  --hero-gradient: rgba(255,255,255,0.72), rgba(255,255,255,0.2);
-  --hero-tarifs: rgba(255,255,255,0.70), rgba(255,255,255,0.80);
+  --footer-bg:   var(--color-ardoise-50);
+  --footer-border: var(--color-ardoise-200);
+  --scrollbar-track: var(--color-ardoise-50);
+  --scrollbar-thumb: var(--color-ardoise-400);
+  --machine-img-bg: var(--color-ardoise-50);
+  --machine-img-border: var(--color-ardoise-200);
+  --portfolio-bg: var(--color-ardoise-50);
+  --services-bg: var(--color-ardoise-50);
+  --tarif-header-bg: var(--color-ardoise-100);
+  --tarif-note-bg: var(--color-violet-50);
+  --tarif-note-border: var(--color-violet-200);
+  --tarif-note-color: var(--color-violet-fonce); /* 6.6:1 */
+  --adhesion-cta-bg: var(--color-violet-fonce);
+  --adhesion-cta-shadow: rgba(126,56,136,0.2);
+  --prix-color: var(--color-violet);
+  --prix-fill: var(--color-violet);
+  --focus-color: var(--color-bleu);           /* 3.6:1 sur bg-alt */
+  --hero-gradient: rgba(255,255,255,0.85), rgba(255,255,255,0.75);
+  --hero-tarifs: rgba(255,255,255,0.85), rgba(255,255,255,0.9);
   --h1-gradient: none;
   --blog-date-gradient: none;
-  --blog-date-fill: #111827;
-  --blog-month-color: #6b7280;
-  --blog-link: #2563eb;
-  --card-hover-border: #bfdbfe;
-  --card-hover-shadow: rgba(37,99,235,0.10);
-  /* Toggle */
-  --pill-track-bg: #fff3d6;
-  --pill-track-border: #f6c640;
-  --pill-thumb-bg: #f6a800;
-  --pill-thumb-x: 30px;
-  --pill-icon: "☀️";
+  --blog-date-fill: var(--color-ardoise);
+  --blog-month-color: var(--color-ardoise-600);
+  --blog-link: var(--color-violet);
+  --card-hover-border: var(--color-violet-200);
+  --card-hover-shadow: rgba(158,75,168,0.12);
+  /* Bascule de thème */
+  --pill-track-bg: var(--color-ardoise-50);
+  --pill-track-border: var(--color-bleu);     /* 3.6:1 */
+  --pill-thumb-bg: var(--color-violet);
 }
 
-/* ── Si pas de data-theme ET préférence système = light ── */
+/* ── Sans JS : pas de data-theme ET préférence système = clair ── */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --bg:          #ffffff;
-    --bg-alt:      #f9fafb;
-    --bg-card:     #ffffff;
-    --bg-card-2:   #f3f4f6;
-    --border:      #e5e7eb;
-    --border-2:    #f3f4f6;
-    --text:        #111827;
-    --text-2:      #374151;
-    --text-3:      #6b7280;
-    --text-muted:  #6b7280;
-    --heading:     #111827;
-    --link:        #2563eb;
-    --navbar-bg:   rgba(255,255,255,0.88);
+    --bg:          var(--color-blanc);
+    --bg-alt:      var(--color-ardoise-50);
+    --bg-card:     var(--color-blanc);
+    --bg-card-2:   var(--color-ardoise-50);
+    --border:      var(--color-ardoise-200);
+    --border-2:    var(--color-ardoise-100);
+    --text:        var(--color-ardoise);
+    --text-2:      var(--color-ardoise);
+    --text-3:      var(--color-ardoise-700);
+    --text-muted:  var(--color-ardoise-600);
+    --heading:     var(--color-ardoise);
+    --link:        var(--color-violet);
+    --navbar-bg:   rgba(255,255,255,0.9);
     --navbar-menu: rgba(255,255,255,0.97);
-    --footer-bg:   #f9fafb;
-    --footer-border: #e5e7eb;
-    --scrollbar-track: #f3f4f6;
-    --scrollbar-thumb: #d1d5db;
-    --machine-img-bg: #f3f4f6;
-    --machine-img-border: #e5e7eb;
-    --portfolio-bg: #f9fafb;
-    --services-bg: #f9fafb;
-    --tarif-header-bg: #f3f4f6;
-    --tarif-note-bg: #eff6ff;
-    --tarif-note-border: #bfdbfe;
-    --tarif-note-color: #1d4ed8;
-    --adhesion-cta-bg: #111827;
-    --adhesion-cta-shadow: rgba(17,24,39,0.18);
-    --prix-color: #2563eb;
-    --prix-fill: #2563eb;
-    --focus-color: #2563eb;
-    --hero-gradient: rgba(255,255,255,0.72), rgba(255,255,255,0.2);
-    --hero-tarifs: rgba(255,255,255,0.70), rgba(255,255,255,0.80);
+    --footer-bg:   var(--color-ardoise-50);
+    --footer-border: var(--color-ardoise-200);
+    --scrollbar-track: var(--color-ardoise-50);
+    --scrollbar-thumb: var(--color-ardoise-400);
+    --machine-img-bg: var(--color-ardoise-50);
+    --machine-img-border: var(--color-ardoise-200);
+    --portfolio-bg: var(--color-ardoise-50);
+    --services-bg: var(--color-ardoise-50);
+    --tarif-header-bg: var(--color-ardoise-100);
+    --tarif-note-bg: var(--color-violet-50);
+    --tarif-note-border: var(--color-violet-200);
+    --tarif-note-color: var(--color-violet-fonce);
+    --adhesion-cta-bg: var(--color-violet-fonce);
+    --adhesion-cta-shadow: rgba(126,56,136,0.2);
+    --prix-color: var(--color-violet);
+    --prix-fill: var(--color-violet);
+    --focus-color: var(--color-bleu);
+    --hero-gradient: rgba(255,255,255,0.85), rgba(255,255,255,0.75);
+    --hero-tarifs: rgba(255,255,255,0.85), rgba(255,255,255,0.9);
     --h1-gradient: none;
     --blog-date-gradient: none;
-    --blog-date-fill: #111827;
-    --blog-month-color: #6b7280;
-    --blog-link: #2563eb;
-    --card-hover-border: #bfdbfe;
-    --card-hover-shadow: rgba(37,99,235,0.10);
-    --pill-track-bg: #fff3d6;
-    --pill-track-border: #f6c640;
-    --pill-thumb-bg: #f6a800;
-    --pill-thumb-x: 30px;
-    --pill-icon: "☀️";
+    --blog-date-fill: var(--color-ardoise);
+    --blog-month-color: var(--color-ardoise-600);
+    --blog-link: var(--color-violet);
+    --card-hover-border: var(--color-violet-200);
+    --card-hover-shadow: rgba(158,75,168,0.12);
+    --pill-track-bg: var(--color-ardoise-50);
+    --pill-track-border: var(--color-bleu);
+    --pill-thumb-bg: var(--color-violet);
   }
 }
 
@@ -164,7 +202,7 @@
 html { scroll-behavior:smooth; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-texte);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -181,8 +219,11 @@ body {
 .container { width:90%; max-width:1300px; margin:auto; }
 section { padding:120px 0; }
 
-h1 { font-size:60px; line-height:1; font-weight:800; letter-spacing:-3px; color:var(--heading); }
-h2 { font-size:48px; line-height:1.1; font-weight:700; letter-spacing:-2px; color:var(--heading); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-titres); }
+/* Les contrôles de formulaire n'héritent pas de la police par défaut */
+button, input, select, textarea { font: inherit; }
+h1 { font-size:60px; line-height:1; font-weight:800; letter-spacing:var(--espacement-titres); color:var(--heading); }
+h2 { font-size:48px; line-height:1.1; font-weight:700; letter-spacing:var(--espacement-titres); color:var(--heading); }
 h3 { font-size:24px; margin-bottom:10px; color:var(--heading); }
 p  { color:var(--text-3); font-size:18px; font-weight:400; }
 
@@ -542,7 +583,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .adhesion-cta { margin-top:50px; display:flex; justify-content:center; }
 .adhesion-cta a {
   display:inline-block; padding:16px 32px; border-radius:999px;
-  background: var(--adhesion-cta-bg); color:white; text-decoration:none;
+  background: var(--adhesion-cta-bg); color:var(--color-blanc); text-decoration:none;
   font-weight:600; box-shadow:0 4px 20px var(--adhesion-cta-shadow); transition:0.3s;
 }
 .adhesion-cta a:hover { transform:translateY(-3px); }
@@ -574,15 +615,15 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 
 .pill-track {
   width:64px; height:34px; border-radius:999px;
-  background: #0d1f3c;
-  border: 2px solid #1e3a5f;
+  background: var(--pill-track-bg);
+  border: 2px solid var(--pill-track-border);
   display:flex; align-items:center; padding:3px;
   transition: background 0.35s, border-color 0.35s;
   position:relative;
 }
 .pill-thumb {
   width:26px; height:26px; border-radius:50%;
-  background: #0079c9;
+  background: var(--pill-thumb-bg);
   display:flex; align-items:center; justify-content:center;
   transition: transform 0.35s cubic-bezier(.4,0,.2,1), background 0.35s;
   transform: translateX(0);
@@ -591,12 +632,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .pill-icon::before { content:"🌙"; font-size:14px; line-height:1; }
 
 /* État clair — classe .is-light ajoutée par le JS */
-.pill-switch.is-light .pill-track {
-  background: #fff3d6;
-  border-color: #f6c640;
-}
 .pill-switch.is-light .pill-thumb {
-  background: #f6a800;
   transform: translateX(30px);
 }
 .pill-switch.is-light .pill-icon::before { content:"☀️"; }
@@ -620,7 +656,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .semaine-section-block h2 {
   font-size: 42px;
   font-weight: 800;
-  letter-spacing: -1.5px;
+  letter-spacing: var(--espacement-titres);
   color: var(--heading);
   margin-bottom: 12px;
   display: inline-flex;
@@ -651,7 +687,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   border-radius: 18px;
   min-width: 260px;
   max-width: 320px;
-  color: #fff;
+  color: var(--color-blanc);
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
@@ -693,7 +729,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #fff;
+  color: var(--color-blanc);
 }
 .semaine-event-horaire {
   font-size: 14px;
@@ -726,7 +762,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 .semaine-section-block .semaine-lien:hover {
   background: var(--link);
-  color: #fff;
+  color: var(--color-blanc);
   transform: translateY(-2px);
 }
 
@@ -742,7 +778,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .planning-mensuel-section h2 {
   font-size: 42px;
   font-weight: 800;
-  letter-spacing: -1.5px;
+  letter-spacing: var(--espacement-titres);
   color: var(--heading);
   margin-bottom: 12px;
   display: inline-flex;
@@ -761,7 +797,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   margin: 0 auto;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+  background: linear-gradient(135deg, var(--color-ardoise-950) 0%, var(--color-ardoise-900) 100%);
   border: 1px solid var(--border);
   box-shadow: 0 20px 60px rgba(0,0,0,0.3);
 }
@@ -772,13 +808,14 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   align-items: center;
   gap: 16px;
   padding: 28px 36px;
-  background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
-  color: #fff;
+  background: var(--color-ardoise);
+  border-bottom: 4px solid var(--color-violet);
+  color: var(--color-blanc); /* 9:1 */
 }
 .planning-card-mois {
   font-size: 32px;
   font-weight: 800;
-  letter-spacing: -1px;
+  letter-spacing: var(--espacement-titres);
 }
 .planning-card-logo {
   display: flex;
@@ -793,7 +830,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   letter-spacing: 2px;
 }
 .planning-card-logo .l1 .b,
-.planning-card-logo .l2 .b2 { color: #60a5fa; }
+.planning-card-logo .l2 .b2 { color: var(--color-vert-clair); } /* 5.2:1 sur ardoise */
 .planning-card-logo .l3 {
   font-size: 10px;
   font-weight: 600;
@@ -860,7 +897,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   gap: 14px;
   padding: 16px;
   border-radius: 14px;
-  color: #fff;
+  color: var(--color-blanc);
   box-shadow: 0 6px 20px rgba(0,0,0,0.2);
   transition: transform 0.3s ease;
   overflow: hidden;
@@ -900,7 +937,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 4px;
-  color: #fff;
+  color: var(--color-blanc);
   overflow: hidden;
   text-overflow: ellipsis;
 }

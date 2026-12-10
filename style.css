@@ -244,11 +244,13 @@ p  { color:var(--text-3); font-size:18px; font-weight:400; }
   height:85px; display:flex; align-items:center; justify-content:space-between;
 }
 
-.logo {
-  font-size:24px; font-weight:800; color:var(--heading);
-  text-decoration:none; display:flex; align-items:center; gap:12px;
-}
-.logo-img { width:40px; height:40px; object-fit:contain; }
+.logo { display:flex; align-items:center; border-radius:6px; }
+.logo:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; }
+/* Logo horizontal (texte inclus dans l'image) : une version par thème, l'autre masquée (donc non lue) */
+.logo-img { height:2.5rem; width:auto; }
+.logo-img--sombre,
+[data-theme="dark"] .logo-img--clair { display:none; }
+[data-theme="dark"] .logo-img--sombre { display:block; }
 
 .nav-links { display:flex; gap:35px; }
 .nav-links a {
@@ -817,27 +819,8 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   font-weight: 800;
   letter-spacing: var(--espacement-titres);
 }
-.planning-card-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1;
-}
-.planning-card-logo .l1,
-.planning-card-logo .l2 {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-.planning-card-logo .l1 .b,
-.planning-card-logo .l2 .b2 { color: var(--color-vert-clair); } /* 5.2:1 sur ardoise */
-.planning-card-logo .l3 {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  opacity: 0.8;
-  margin-top: 2px;
-}
+/* En-tête toujours sur fond ardoise → version à texte blanc */
+.planning-card-logo { height: 2rem; width: auto; }
 
 /* Colonnes */
 .planning-cols {

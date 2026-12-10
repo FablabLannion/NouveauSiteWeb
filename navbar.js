@@ -15,8 +15,8 @@ class NavBar extends HTMLElement {
       <header class="navbar">
         <div class="navbar-container">
           <a href="index.html" class="logo">
-            <img src="https://fablablannion.github.io/images/logo.png" alt="Logo FabLab" class="logo-img">
-            FabLab Lannion
+            <img src="image/logo/logo-texte.webp" alt="FabLab Lannion – accueil" class="logo-img logo-img--clair" width="831" height="128">
+            <img src="image/logo/logo-texte-sombre.webp" alt="FabLab Lannion – accueil" class="logo-img logo-img--sombre" width="831" height="128">
           </a>
 
           <nav class="nav-links" id="nav-links">

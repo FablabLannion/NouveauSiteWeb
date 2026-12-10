@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Actualités - FabLab Lannion</title>
-<link rel="icon" href="https://fablablannion.github.io/images/logo.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="image/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="image/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="fonts.css">
 <script src="navbar.js" defer></script>
@@ -180,11 +182,7 @@ fetch("Footer.html").then(r=>r.text()).then(d=>{ document.getElementById("footer
         <div class="planning-card-header">
           <div class="planning-card-mois">${monthStr}</div>
           <div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600;align-self:flex-end;padding-bottom:4px;">AU</div>
-          <div class="planning-card-logo">
-            <div class="l1"><span class="fa">FA</span><span class="b">B</span></div>
-            <div class="l2"><span class="la">LA</span><span class="b2">B</span></div>
-            <div class="l3">Lannion</div>
-          </div>
+          <img class="planning-card-logo" src="image/logo/logo-texte-sombre.webp" alt="FabLab Lannion" width="831" height="128">
           <div style="margin-left:auto;font-size:12px;color:rgba(255,255,255,.7);font-weight:700;text-align:right;line-height:1.4;">
             Atelier partagé<br>pour toutes et tous
           </div>

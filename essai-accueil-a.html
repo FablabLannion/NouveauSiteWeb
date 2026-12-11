@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ESSAI : page de test de la variante A du bandeau d'accueil, ne pas mettre en lien depuis le site -->
+  <meta name="robots" content="noindex">
+  <title>Essai A – FabLab Lannion</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="essai-accueil.css">
+  <script src="navbar.js" defer></script>
+</head>
+<body>
+
+<a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+<nav-bar></nav-bar>
+
+<div class="essai-barre">
+  <strong>Essai du bandeau d'accueil :</strong>
+  <a href="essai-accueil-a.html" aria-current="page">Variante A (mosaïque)</a>
+  <a href="essai-accueil-b.html">Variante B (photo au hasard)</a>
+  <a href="index.html">Page actuelle</a>
+</div>
+
+<main id="contenu">
+
+<section class="hero-a" aria-labelledby="hero-titre">
+  <div class="hero-a__inner">
+    <div class="hero-a__texte">
+      <p class="hero-surtitre">FabLab Lannion · Atelier partagé</p>
+      <h1 class="hero-titre" id="hero-titre">Fabriquer, réparer, apprendre, ensemble</h1>
+      <p class="hero-accroche">Un atelier ouvert à toutes et à tous, avec des machines numériques, de l'outillage et des bénévoles pour vous accompagner.</p>
+      <ul class="hero-mots" aria-label="Exemples d'activités">
+        <li>Impression 3D</li>
+        <li>Découpe laser</li>
+        <li>Électronique</li>
+        <li>Couture et textile</li>
+        <li>Réparation</li>
+      </ul>
+      <p class="badge-rup">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg>
+        Association reconnue d'utilité publique
+      </p>
+      <div class="hero-actions">
+        <a href="#infos" class="btn btn-principal">Venir au FabLab</a>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Adhérer<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+        <!-- À FOURNIR : URL du formulaire de don HelloAsso (en attendant : page de l'association) -->
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+      </div>
+    </div>
+
+    <!-- Photos du FabLab extraites du montage (basse définition) : À FOURNIR originaux HD.
+         Tuiles « libres » : crédits dans la légende sous la mosaïque. -->
+    <figure class="hero-a__photos">
+      <ul class="mosaique">
+        <li class="tuile-grande"><img src="image/accueil/robotique-filles-960.webp" width="960" height="640" alt="Deux jeunes filles programment un petit robot." fetchpriority="high"></li>
+        <li><img src="image/accueil/fablab-soudure.webp" width="334" height="186" alt="Soudure à l'arc à l'atelier du FabLab."></li>
+        <li><img src="image/accueil/fablab-tricot.webp" width="303" height="332" alt="Machine à tricoter fabriquée au FabLab."></li>
+        <li><img src="image/accueil/fablab-laser.webp" width="319" height="222" loading="lazy" alt="Une bénévole pilote la découpeuse laser."></li>
+        <li><img src="image/accueil/repair-cafe-960.webp" width="960" height="704" loading="lazy" alt="Bénévoles et visiteurs réparent des objets ensemble."></li>
+        <li><img src="image/accueil/fablab-electronique.webp" width="336" height="268" loading="lazy" alt="Montage électronique entre des maquettes en bois découpé."></li>
+      </ul>
+      <figcaption class="sr-only">Photos : FabLab Lannion ; robotique : Georgia National Guard, CC BY 2.0 ; repair café : Karen Blakeman, CC0 (Wikimedia Commons).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="infos" id="infos" aria-label="Infos pratiques">
+  <div class="infos-grille">
+    <div class="infos-carte">
+      <h2>Horaires de l'atelier partagé</h2>
+      <dl class="infos-horaires">
+        <dt>Mercredi</dt><dd>18h00 – 23h00</dd>
+        <dt>Vendredi</dt><dd>12h30 – 17h30</dd>
+        <dt>Samedi</dt><dd>9h30 – 12h30 <small>(en autonomie)</small></dd>
+      </dl>
+    </div>
+    <div class="infos-carte">
+      <h2>Nous trouver</h2>
+      <p>6 rue du 73ème Territorial<br>22300 Lannion</p>
+      <p><a href="https://www.openstreetmap.org/?mlat=48.7286341&amp;mlon=-3.4629923#map=17/48.7286341/-3.4629923">Voir sur la carte (OpenStreetMap)</a></p>
+    </div>
+    <div class="infos-carte">
+      <h2>Ateliers et formations</h2>
+      <p>Ouverts à tous, sur inscription : <a href="mailto:atelier@fablab-lannion.org">atelier@fablab-lannion.org</a></p>
+      <p>Prix libre sauf mention contraire, matériel fourni. Les enfants viennent accompagnés d'un adulte.</p>
+      <!-- À FOURNIR : conditions de la première visite (gratuite ? sans inscription ?) -->
+    </div>
+  </div>
+</section>
+
+<p class="essai-suite">Suite de la page (planning, services…) : identique à la <a href="index.html">page actuelle</a>.</p>
+
+</main>
+
+<div id="footer"></div>
+<script>
+  fetch("Footer.html").then(r=>r.text()).then(d=>{document.getElementById("footer").innerHTML=d;});
+</script>
+</body>
+</html>

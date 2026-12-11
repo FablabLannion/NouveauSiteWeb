@@ -1,0 +1,177 @@
+/* =========================================================
+   ESSAI — Bandeau d'accueil, variantes A et B
+   Fichier temporaire : à supprimer (ou à fusionner dans style.css)
+   une fois la variante choisie. Chargé après style.css.
+========================================================= */
+
+/* ---------- Barre d'essai (hors maquette) ---------- */
+.essai-barre {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.5rem 1rem;
+  padding:0.6rem var(--gouttiere);
+  background:var(--color-ardoise-100); color:var(--color-ardoise);
+  font-size:0.9rem; border-bottom:1px solid var(--color-ardoise-300);
+}
+.essai-barre a { color:var(--color-violet-fonce); font-weight:600; }
+.essai-barre a[aria-current="page"] { color:var(--color-ardoise); text-decoration:none; }
+.essai-barre button {
+  padding:0.35rem 0.9rem; font-size:0.9rem; font-weight:600;
+  background:var(--color-ardoise); color:var(--color-blanc); border-radius:999px;
+}
+.essai-suite {
+  padding-block:var(--espace-section); text-align:center; color:var(--text-2);
+}
+
+/* ---------- Éléments communs aux deux variantes ---------- */
+.hero-surtitre {
+  font-family:var(--font-titres); font-weight:700; font-size:1rem;
+  letter-spacing:0.04em; text-transform:uppercase; margin-bottom:0.75rem;
+}
+.hero-titre {
+  font-size:clamp(2.25rem, 6vw, 3.75rem); line-height:1.1;
+  margin-bottom:1.25rem; text-wrap:balance;
+}
+.hero-accroche { font-size:clamp(1.1rem, 2.2vw, 1.3rem); line-height:1.6; max-width:34rem; margin-bottom:1.25rem; }
+
+.hero-mots {
+  list-style:none; display:flex; flex-wrap:wrap; gap:0.5rem; margin:0 0 1.5rem; padding:0;
+}
+.hero-mots li {
+  padding:0.3rem 0.8rem; border-radius:999px; font-size:0.9rem; font-weight:600;
+  border:1px solid currentColor;
+}
+
+/* Badge « utilité publique » : texte foncé sur vert (charte : ✅) */
+.badge-rup {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  padding:0.45rem 1rem 0.45rem 0.6rem; margin-bottom:1.75rem;
+  border-radius:999px; background:var(--color-vert); color:var(--color-ardoise-950);
+  font-weight:700; font-size:0.95rem; line-height:1.3;
+}
+.badge-rup svg { width:1.3rem; height:1.3rem; flex:none; }
+
+.hero-actions { display:flex; flex-wrap:wrap; gap:0.75rem; }
+.hero-actions .btn { min-height:2.75rem; }
+.btn-principal { background:var(--color-violet-fonce); color:var(--color-blanc); } /* 7.48:1 */
+.btn-principal:hover { background:var(--color-violet); }
+.btn-secondaire { background:transparent; color:inherit; box-shadow:inset 0 0 0 2px currentColor; }
+.btn-secondaire:hover { box-shadow:inset 0 0 0 2px currentColor, 0 10px 30px rgba(0,0,0,.15); }
+.hero-actions .btn:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+
+/* ---------- Infos pratiques (commun) ---------- */
+.infos { padding-block:var(--espace-section); background:var(--bg); }
+.infos-grille {
+  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  display:grid; gap:1.25rem;
+}
+.infos-carte {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  padding:clamp(1.25rem, 4vw, 2rem);
+}
+.infos-carte h2 { font-size:1.5rem; margin-bottom:1rem; }
+.infos-horaires { display:grid; grid-template-columns:auto 1fr; gap:0.5rem 1.5rem; margin:0; }
+.infos-horaires dt { color:var(--text-2); }
+.infos-horaires dd { margin:0; font-weight:700; color:var(--heading); }
+.infos-horaires small { font-weight:400; color:var(--text-2); }
+.infos-carte p { margin-bottom:0.5rem; }
+.infos-carte a { color:var(--link); }
+@media (min-width:48rem) { .infos-grille { grid-template-columns:repeat(3, 1fr); } }
+
+/* =========================================================
+   VARIANTE A — texte + mosaïque de photos
+========================================================= */
+.hero-a {
+  background:var(--bg-alt);
+  padding-block:clamp(2rem, 6vw, 4.5rem);
+}
+.hero-a__inner {
+  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  display:grid; gap:clamp(2rem, 5vw, 3.5rem); align-items:center;
+}
+.hero-a .hero-surtitre { color:var(--link); }
+.hero-a .hero-accroche { color:var(--text-2); }
+.hero-a .hero-mots { color:var(--text-2); }
+
+.hero-a__photos { margin:0; }
+.mosaique {
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:clamp(5.5rem, 17vw, 9.5rem);
+  gap:clamp(0.4rem, 1vw, 0.75rem);
+}
+.mosaique li { position:relative; border-radius:1rem; overflow:hidden; background:var(--bg-card); }
+.mosaique img { width:100%; height:100%; object-fit:cover; display:block; }
+.mosaique .tuile-grande { grid-column:span 2; grid-row:span 2; }
+/* Liseré de couleur de la charte sous chaque tuile */
+.mosaique li::after {
+  content:""; position:absolute; inset:auto 0 0 0; height:0.35rem;
+}
+.mosaique li:nth-child(4n+1)::after { background:var(--color-violet); }
+.mosaique li:nth-child(4n+2)::after { background:var(--color-bleu); }
+.mosaique li:nth-child(4n+3)::after { background:var(--color-vert); }
+.mosaique li:nth-child(4n+4)::after { background:var(--color-ardoise-400); }
+
+/* Mobile : bandeau compact de 3 photos au-dessus du texte (ordre visuel seulement,
+   les images ne sont pas focusables) ; les 3 autres tuiles sont masquées */
+@media (max-width:59.99rem) {
+  .hero-a { padding-block-start:var(--gouttiere); }
+  .hero-a__photos { order:-1; }
+  .mosaique { grid-auto-rows:clamp(5rem, 18vw, 8rem); }
+  .mosaique li:nth-child(n+4) { display:none; }
+}
+@media (min-width:60rem) {
+  .hero-a__inner { grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr); }
+}
+
+/* =========================================================
+   VARIANTE B — une grande photo, tirée au hasard
+========================================================= */
+.hero-b {
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(32rem, 82vh, 48rem);
+  display:flex; align-items:flex-end;
+  background:var(--color-ardoise-950); /* fond si l'image tarde */
+  color:var(--color-blanc);
+}
+.hero-b__fond {
+  position:absolute; inset:0; z-index:-2;
+  width:100%; height:100%; object-fit:cover; object-position:50% 50%;
+}
+.hero-b__fond.cadre-gauche { object-position:25% 50%; }
+.hero-b__fond.cadre-droite { object-position:75% 50%; }
+.hero-b__fond.cadre-haut   { object-position:50% 25%; }
+/* Voile : sombre derrière le texte uniquement (≥ 0.7 d'opacité sous le texte → contraste du blanc ≥ 6:1) */
+.hero-b::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  /* Mobile : photo bien visible en haut, voile ≥ 0.85 sous le texte */
+  background:linear-gradient(to top, rgba(17,25,28,.94) 0%, rgba(17,25,28,.86) calc(100% - 14rem), rgba(17,25,28,.1) 100%);
+}
+.hero-b__inner {
+  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  padding-block:13rem 4.5rem; /* les 13rem du haut laissent voir la photo */
+}
+.hero-b__texte { max-width:36rem; }
+.hero-b .hero-titre { color:var(--color-blanc); }
+.hero-b .hero-surtitre { color:var(--color-vert-clair); }
+.hero-b .hero-accroche,
+.hero-b .hero-mots { color:var(--color-ardoise-100); }
+.hero-b .btn-secondaire { color:var(--color-blanc); }
+
+.hero-b__credit {
+  position:absolute; right:0; bottom:0; margin:0; max-width:min(100%, 32rem);
+  padding:0.3rem 0.75rem; border-top-left-radius:0.5rem;
+  background:rgba(17,25,28,.8); color:var(--color-ardoise-100);
+  font-size:0.75rem; line-height:1.4;
+}
+.hero-b__credit a { color:var(--color-bleu-clair); }
+
+@media (min-width:56rem) {
+  .hero-b { align-items:center; }
+  .hero-b::before {
+    background:linear-gradient(to right, rgba(17,25,28,.92) 0%, rgba(17,25,28,.82) 40%, rgba(17,25,28,.25) 70%, rgba(17,25,28,0) 100%);
+  }
+  .hero-b__inner { padding-block:4rem; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .hero-b__fond { animation:fondu 0.6s ease-out; }
+  @keyframes fondu { from { opacity:0; } to { opacity:1; } }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club robotique (11–14 ans) - FabLab Lannion</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="image/logo/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="image/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="ateliers.css">
+  <script src="navbar.js" defer></script>
+</head>
+<body>
+
+<a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+<nav-bar></nav-bar>
+
+<main id="contenu">
+<article class="atelier-page">
+  <div class="atelier-page__inner">
+
+    <p class="fil-ariane"><a href="index.html#ateliers">← Tous les ateliers</a></p>
+
+    <header>
+      <h1>Club robotique</h1>
+      <ul class="pastilles" aria-label="En bref">
+        <li>11 à 14 ans</li>
+        <li>Les mercredis de 14h à 16h</li>
+        <li>Au FabLab Lannion</li>
+      </ul>
+      <p class="chapeau">Conçois un système de commande, un bras robotisé et un robot roulant, puis repars avec ce que tu as construit.</p>
+    </header>
+
+    <figure>
+      <img src="image/accueil/robotique-enfants-960.webp" width="960" height="640" alt="Des enfants découvrent la programmation d'un robot devant un ordinateur.">
+      <figcaption>Photo : EU2017EE Estonian Presidency, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener noreferrer" class="lien-externe">CC BY 2.0<span class="sr-only"> (nouvel onglet)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Tallinn_Digital_Summit._Introduction_for_elementary_school_children_to_coding_through_a_robotics_programme_(36662719824).jpg" target="_blank" rel="noopener noreferrer" class="lien-externe">Wikimedia Commons<span class="sr-only"> (nouvel onglet)</span></a>.</figcaption>
+    </figure>
+
+    <section class="atelier-bloc" aria-labelledby="projets">
+      <h2 id="projets">Trois réalisations</h2>
+      <ul class="atelier-liste">
+        <li>Un système de commande</li>
+        <li>Un bras robotisé</li>
+        <li>Un robot roulant</li>
+      </ul>
+    </section>
+
+    <section class="atelier-bloc" aria-labelledby="competences">
+      <h2 id="competences">Tu débloques de nouvelles connaissances</h2>
+      <ul class="atelier-liste atelier-liste--colonnes">
+        <li>Dessin industriel</li>
+        <li>Électronique</li>
+        <li>Réseau</li>
+        <li>Modélisation 3D</li>
+        <li>Travail en équipe</li>
+        <li>IA</li>
+        <li>Code</li>
+        <li>Machines</li>
+      </ul>
+    </section>
+
+    <section class="atelier-bloc" aria-labelledby="dates">
+      <h2 id="dates">Dates et tarifs</h2>
+      <p>Édition 2026-2027 : du 4 novembre 2026 au 30 juin 2027, hors vacances scolaires.</p>
+      <table class="atelier-tarifs">
+        <caption>Tarif à l'année selon le quotient familial (en plus de 10 € d'adhésion)</caption>
+        <thead><tr><th scope="col">Quotient familial</th><th scope="col">Tarif</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Moins de 889</th><td>177 €</td></tr>
+          <tr><th scope="row">890 à 1 365</th><td>202 €</td></tr>
+          <tr><th scope="row">1 366 à 2 103</th><td>230 €</td></tr>
+          <tr><th scope="row">2 104 à 2 731</th><td>262 €</td></tr>
+          <!-- À VÉRIFIER : l'affiche indique « < 2732 », sans doute « 2 732 et plus » -->
+          <tr><th scope="row">2 732 et plus</th><td>299 €</td></tr>
+        </tbody>
+      </table>
+      <p class="atelier-note">Le tarif comprend 90 € de matériel : tu repars avec ce que tu as conçu.</p>
+    </section>
+
+    <section class="atelier-bloc" aria-labelledby="inscription">
+      <h2 id="inscription">Infos et inscriptions</h2>
+      <p>Au FabLab, ou par courriel : <a href="mailto:atelier@fablab-lannion.org">atelier@fablab-lannion.org</a>.</p>
+      <div class="atelier-actions">
+        <a href="mailto:atelier@fablab-lannion.org?subject=Club%20robotique" class="btn btn-principal">S'inscrire par courriel</a>
+        <a href="tarifs.html" class="btn">Voir tous les tarifs</a>
+      </div>
+    </section>
+
+    <p class="atelier-voir-aussi">Voir aussi : <a href="club-3d.html">Club 3D (modélisation et impression 3D)</a></p>
+  </div>
+</article>
+</main>
+
+<div id="footer"></div>
+<script>
+  fetch("Footer.html").then(r=>r.text()).then(d=>{document.getElementById("footer").innerHTML=d;});
+</script>
+</body>
+</html>

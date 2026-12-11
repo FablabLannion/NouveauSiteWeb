@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club 3D : modélisation et impression 3D - FabLab Lannion</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="image/logo/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="image/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="ateliers.css">
+  <script src="navbar.js" defer></script>
+</head>
+<body>
+
+<a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+<nav-bar></nav-bar>
+
+<main id="contenu">
+<article class="atelier-page">
+  <div class="atelier-page__inner">
+
+    <p class="fil-ariane"><a href="index.html#ateliers">← Tous les ateliers</a></p>
+
+    <header>
+      <h1>Club 3D</h1>
+      <ul class="pastilles" aria-label="En bref">
+        <li>Modélisation et impression 3D</li>
+        <li>Les vendredis de 19h30 à 21h</li>
+        <li>40 € le trimestre</li>
+      </ul>
+      <p class="chapeau">Apprends à modéliser des objets en 3D, puis à les imprimer.</p>
+    </header>
+
+    <figure>
+      <img src="image/accueil/impression-3d-960.webp" width="960" height="636" alt="Gros plan sur la buse d'une imprimante 3D en train d'imprimer.">
+      <figcaption>Photo : Subhashish Panigrahi, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener noreferrer" class="lien-externe">CC BY-SA 3.0<span class="sr-only"> (nouvel onglet)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Printing_with_a_3D_printer_at_Makers_Party_Bangalore_2013_11.JPG" target="_blank" rel="noopener noreferrer" class="lien-externe">Wikimedia Commons<span class="sr-only"> (nouvel onglet)</span></a>.</figcaption>
+    </figure>
+
+    <section class="atelier-bloc" aria-labelledby="programme">
+      <h2 id="programme">Au programme</h2>
+      <ul class="atelier-liste">
+        <li>Apprendre à modéliser</li>
+        <li>Se former sur l'impression</li>
+        <li>Apprendre à penser en 3D</li>
+      </ul>
+      <!-- À FOURNIR : public visé (âge, niveau requis) et matériel à apporter (ordinateur ?) -->
+    </section>
+
+    <section class="atelier-bloc" aria-labelledby="dates">
+      <h2 id="dates">Horaires et tarif</h2>
+      <p>Les vendredis de 19h30 à 21h, hors vacances scolaires.</p>
+      <p>40 € le trimestre.</p>
+      <!-- À FOURNIR : dates de début et de fin de l'édition ; adhésion en plus ? -->
+    </section>
+
+    <section class="atelier-bloc" aria-labelledby="inscription">
+      <h2 id="inscription">Infos et inscriptions</h2>
+      <p>Au FabLab, ou par courriel : <a href="mailto:atelier@fablab-lannion.org">atelier@fablab-lannion.org</a>.</p>
+      <div class="atelier-actions">
+        <a href="mailto:atelier@fablab-lannion.org?subject=Club%203D" class="btn btn-principal">S'inscrire par courriel</a>
+        <a href="tarifs.html" class="btn">Voir tous les tarifs</a>
+      </div>
+    </section>
+
+    <p class="atelier-voir-aussi">Voir aussi : <a href="club-robotique.html">Club robotique (11 à 14 ans)</a></p>
+  </div>
+</article>
+</main>
+
+<div id="footer"></div>
+<script>
+  fetch("Footer.html").then(r=>r.text()).then(d=>{document.getElementById("footer").innerHTML=d;});
+</script>
+</body>
+</html>

@@ -17,9 +17,6 @@
   padding:0.35rem 0.9rem; font-size:0.9rem; font-weight:600;
   background:var(--color-ardoise); color:var(--color-blanc); border-radius:999px;
 }
-.essai-suite {
-  padding-block:var(--espace-section); text-align:center; color:var(--text-2);
-}
 
 /* ---------- Éléments communs aux deux variantes ---------- */
 .hero-surtitre {
@@ -30,14 +27,16 @@
   font-size:clamp(2.25rem, 6vw, 3.75rem); line-height:1.1;
   margin-bottom:1.25rem; text-wrap:balance;
 }
+/* Coupure de ligne selon le sens : jamais au milieu d'un groupe tant qu'il tient */
+.hero-titre__groupe { display:inline-block; }
 .hero-accroche { font-size:clamp(1.1rem, 2.2vw, 1.3rem); line-height:1.6; max-width:34rem; margin-bottom:1.25rem; }
 
 .hero-mots {
   list-style:none; display:flex; flex-wrap:wrap; gap:0.5rem; margin:0 0 1.5rem; padding:0;
 }
 .hero-mots li {
-  padding:0.3rem 0.8rem; border-radius:999px; font-size:0.9rem; font-weight:600;
-  border:1px solid currentColor;
+  padding:0.25rem 0.6rem; border-radius:0.35rem; font-size:0.9rem; font-weight:500;
+  background:color-mix(in srgb, currentColor 12%, transparent); /* étiquette : ni contour ni pilule, pour ne pas ressembler à un bouton */
 }
 
 /* Badge « utilité publique » : texte foncé sur vert (charte : ✅) */
@@ -148,8 +147,9 @@
   width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
   padding-block:13rem 4.5rem; /* les 13rem du haut laissent voir la photo */
 }
-.hero-b__texte { max-width:36rem; }
-.hero-b .hero-titre { color:var(--color-blanc); }
+.hero-b__texte { max-width:38rem; }
+/* Titre un peu plus petit que la variante A : « apprendre, ensemble » doit tenir sur une ligne dans la colonne de texte */
+.hero-b .hero-titre { color:var(--color-blanc); font-size:clamp(2rem, 5.5vw, 3rem); }
 .hero-b .hero-surtitre { color:var(--color-vert-clair); }
 .hero-b .hero-accroche,
 .hero-b .hero-mots { color:var(--color-ardoise-100); }

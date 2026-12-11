@@ -95,6 +95,9 @@ fetch("Footer.html").then(r=>r.text()).then(d=>{ document.getElementById("footer
     teal:'#1ABFBF', orange:'#F5A623', pink:'#E8366F',
     violet:'#7B4FBF', green:'#3DA35D', navy:'#1a4f8a'
   };
+  function esc(t){
+    return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
   const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
   const MONTHS_SHORT = ['JANV','FÉVR','MARS','AVRI','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'];
   const MONTHS_MAP = {
@@ -105,7 +108,7 @@ fetch("Footer.html").then(r=>r.text()).then(d=>{ document.getElementById("footer
   function mondayKey(year, month, d) {
     const dow = new Date(year, month, d).getDay();
     const monday = new Date(year, month, d - ((dow + 6) % 7));
-    return monday.toISOString().slice(0, 10);
+    return monday.getFullYear() + '-' + String(monday.getMonth()+1).padStart(2,'0') + '-' + String(monday.getDate()).padStart(2,'0');
   }
 
   function getMonthWeeks(year, month, columns) {
@@ -130,9 +133,9 @@ fetch("Footer.html").then(r=>r.text()).then(d=>{ document.getElementById("footer
 
   function renderEvCard(ev, monthShort) {
     const color = COLORS[ev.color] || '#1ABFBF';
-    const timeStr = ev.timeStart && ev.timeEnd ? `${ev.timeStart} À ${ev.timeEnd}`
-                  : ev.timeStart || ev.timeEnd || '';
-    const imgHTML = ev.image ? `<img class="planning-ev-img" src="${ev.image}" alt="">` : '';
+    const timeStr = ev.timeStart && ev.timeEnd ? `${esc(ev.timeStart)} À ${esc(ev.timeEnd)}`
+                  : esc(ev.timeStart || ev.timeEnd || '');
+    const imgHTML = ev.image ? `<img class="planning-ev-img" src="${esc(ev.image)}" alt="">` : '';
     return `
       <div class="planning-ev-card" style="background:${color}">
         <div class="planning-ev-date">
@@ -140,8 +143,8 @@ fetch("Footer.html").then(r=>r.text()).then(d=>{ document.getElementById("footer
           <span class="mois">${monthShort}</span>
         </div>
         <div class="planning-ev-body">
-          <div class="planning-ev-titre">${ev.emoji ? ev.emoji+' ' : ''}${ev.title}</div>
-          ${ev.desc ? `<div class="planning-ev-desc">${ev.desc}</div>` : ''}
+          <div class="planning-ev-titre">${ev.emoji ? esc(ev.emoji)+' ' : ''}${esc(ev.title)}</div>
+          ${ev.desc ? `<div class="planning-ev-desc">${esc(ev.desc)}</div>` : ''}
           ${timeStr ? `<div class="planning-ev-time">${timeStr}</div>` : ''}
         </div>
         ${imgHTML}

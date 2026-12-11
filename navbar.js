@@ -4,7 +4,8 @@
 ========================================================= */
 
 (function () {
-  const saved = localStorage.getItem("theme");
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) { /* stockage indisponible */ }
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
 })();
@@ -82,9 +83,17 @@ class NavBar extends HTMLElement {
       btn.addEventListener("click", () => {
         const next = isDark() ? "light" : "dark";
         html.setAttribute("data-theme", next);
-        localStorage.setItem("theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) { /* stockage indisponible */ }
         syncUI();
       });
+    });
+
+    /* Thème changé dans un autre onglet */
+    window.addEventListener("storage", e => {
+      if (e.key === "theme" && (e.newValue === "dark" || e.newValue === "light")) {
+        html.setAttribute("data-theme", e.newValue);
+        syncUI();
+      }
     });
 
     const hamburger = this.querySelector("#hamburger");

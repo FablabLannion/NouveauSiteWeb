@@ -284,12 +284,16 @@ p  { color:var(--text-3); font-size:18px; font-weight:400; }
 .logo { display:flex; align-items:center; border-radius:6px; }
 .logo:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; }
 /* Logo horizontal (texte inclus dans l'image) : une version par thème, l'autre masquée (donc non lue) */
-.logo-img { height:2.5rem; width:auto; }
+/* Le texte du logo est ~2 px sous le centre de l'image : on le remonte pour l'aligner sur les liens du menu */
+.logo-img { height:2.5rem; width:auto; transform:translateY(-0.125rem); }
+.logo { margin-right:1.5rem; }
 .logo-img--sombre,
 [data-theme="dark"] .logo-img--clair { display:none; }
 [data-theme="dark"] .logo-img--sombre { display:block; }
 
-.nav-links { display:flex; gap:35px; }
+.nav-links { display:flex; gap:clamp(0.75rem,2vw,2.1875rem); }
+.nav-links a { white-space:nowrap; }
+.logo { flex-shrink:0; }
 .nav-links a {
   color:var(--text-2); text-decoration:none; font-size:16px; font-weight:500;
   transition:0.3s; border-radius:6px; padding:4px 6px;
@@ -1009,8 +1013,8 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 
 @media(max-width:1000px) { .services-grid { grid-template-columns:repeat(2,1fr); } }
 
-@media(max-width:900px) {
-  .adhesion-grid { grid-template-columns:1fr; }
+/* Menu burger dès 1100 px : en dessous, le menu complet ne tient plus sur une ligne */
+@media(max-width:1100px) {
   .hamburger { display:flex; }
   .navbar-container { height:70px; padding:0; flex-wrap:nowrap; position:relative; }
   #desktop-theme-toggle { display:none; }
@@ -1031,6 +1035,10 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   }
   .nav-links a:last-child { border-bottom:none; }
   .nav-links.open .nav-theme-row { display:flex; }
+}
+
+@media(max-width:900px) {
+  .adhesion-grid { grid-template-columns:1fr; }
   .footer-container { grid-template-columns:1fr; text-align:center; }
 }
 

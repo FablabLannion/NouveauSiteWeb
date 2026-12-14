@@ -5,7 +5,7 @@
       par thème : data-theme="dark" | data-theme="light"
       (posé par navbar.js) + prefers-color-scheme si pas de JS.
    Contrastes WCAG calculés (texte ≥ 4.5:1, UI/focus ≥ 3:1) :
-   voir context/charte-graphique.md.
+   voir ../fablab-context/charte-graphique.md.
 ========================================================= */
 
 /* ── 1. Palette ── */

@@ -175,3 +175,19 @@
   .hero-b__fond { animation:fondu 0.6s ease-out; }
   @keyframes fondu { from { opacity:0; } to { opacity:1; } }
 }
+
+/* =========================================================
+   RYTHME DES FONDS DE SECTION (variantes A et B)
+   hero → infos (neutre) → ateliers (teinte 1) → semaine (teinte 2)
+   → services (accent) → footer (neutre).
+   Variables et ratios : style.css (--bg-section-*).
+   Sélecteur « section.… » : passe devant les fonds de style.css et ateliers.css.
+========================================================= */
+section.section-fond--teinte-1 { background:var(--bg-section-teinte-1); }
+section.section-fond--teinte-2 { background:var(--bg-section-teinte-2); }
+section.section-fond--accent   { background:var(--bg-section-accent); color:var(--text-sur-accent); }
+/* Seuls les textes posés directement sur l'accent passent en clair ;
+   les cartes gardent leur fond et leurs couleurs propres. */
+.section-fond--accent h2,
+.section-fond--accent .services-title p { color:var(--text-sur-accent); }
+.section-fond--accent .service-card { border-color:transparent; }

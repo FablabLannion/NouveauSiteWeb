@@ -24,6 +24,12 @@
   --color-bleu-fonce:   #2b6c86; /* texte bleu sur fond clair 5.85:1 */
   --color-bleu-clair:   #6fb6d3; /* liens sur fond sombre 7.89:1 */
   --color-vert-clair:   #a8d27e; /* texte vert sur ardoise 5.22:1 */
+  /* Teintes de fond de section (dérivées de la charte) */
+  --color-bleu-50:      #e8f3f7;
+  --color-vert-50:      #e9f4df;
+  --color-bleu-950:     #0f2530;
+  --color-vert-950:     #15230f;
+  --color-violet-900:   #4a1f52;
 
   /* Neutres dérivés de l'ardoise */
   --color-blanc:       #ffffff;
@@ -102,6 +108,12 @@
   --pill-thumb-bg: var(--color-bleu);
   --icone-service:    var(--color-violet-clair);  /* 6.6:1 sur la pastille */
   --icone-service-bg: var(--color-ardoise-900);
+  /* Fonds de section rythmés (accueil). Ratios sur chaque fond : */
+  --bg-section-teinte-1: var(--color-bleu-950);   /* text 13.6, text-2 10.1, text-3 8.1, muted 6.7, link 7.0, focus 5.6:1 */
+  --bg-section-teinte-2: var(--color-vert-950);   /* text 14.1, text-2 10.5, text-3 8.4, muted 6.9, link 7.3, focus 5.8:1 */
+  --bg-section-accent:   var(--color-violet-900); /* blanc dessus 13:1 */
+  --text-sur-accent:     var(--color-blanc);
+  --focus-sur-accent:    var(--color-blanc);      /* 13:1 */
 }
 
 /* ── 2b. Thème clair ──
@@ -153,6 +165,12 @@
   --pill-thumb-bg: var(--color-violet);
   --icone-service:    var(--color-violet-fonce); /* 6.6:1 sur la pastille */
   --icone-service-bg: var(--color-violet-50);
+  /* Fonds de section rythmés (accueil). Ratios sur chaque fond : */
+  --bg-section-teinte-1: var(--color-bleu-50);    /* text 8.0, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+  --bg-section-teinte-2: var(--color-vert-50);    /* text 7.9, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+  --bg-section-accent:   var(--color-violet-fonce); /* blanc dessus 7.48:1 */
+  --text-sur-accent:     var(--color-blanc);
+  --focus-sur-accent:    var(--color-blanc);      /* 7.48:1 */
 }
 
 /* ── Sans JS : pas de data-theme ET préférence système = clair ── */
@@ -203,6 +221,12 @@
     --pill-thumb-bg: var(--color-violet);
     --icone-service:    var(--color-violet-fonce);
     --icone-service-bg: var(--color-violet-50);
+    /* Fonds de section rythmés (accueil). Ratios sur chaque fond : */
+    --bg-section-teinte-1: var(--color-bleu-50);    /* text 8.0, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+    --bg-section-teinte-2: var(--color-vert-50);    /* text 7.9, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+    --bg-section-accent:   var(--color-violet-fonce); /* blanc dessus 7.48:1 */
+    --text-sur-accent:     var(--color-blanc);
+    --focus-sur-accent:    var(--color-blanc);      /* 7.48:1 */
   }
 }
 

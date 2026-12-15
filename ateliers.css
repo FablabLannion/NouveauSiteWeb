@@ -40,8 +40,6 @@
   background:color-mix(in srgb, currentColor 12%, transparent); color:var(--heading);
 }
 
-.ateliers__credit { margin:1.25rem 0 0; font-size:0.8rem; color:var(--text-2); }
-.ateliers__credit a { color:var(--link); }
 
 /* ---------- Pages d'atelier ---------- */
 .atelier-page { padding-block:var(--espace-section); background:var(--bg); }

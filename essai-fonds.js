@@ -7,12 +7,12 @@
 (function () {
   var D = 'image/accueil/';
   var FONDS = [
-    { img: 'salle-partagee', alt: 'Dans la grande salle du FabLab, enfants, adultes et seniors travaillent autour de grandes tables.' },
-    { img: 'atelier-vue-large', alt: 'Vue de l’atelier du FabLab : des participants soudent des montages électroniques autour des tables.' },
+    { img: 'soudure-etincelles', alt: 'Des bénévoles soudent à l’arc dans l’atelier : les étincelles jaillissent sous le masque de protection.' },
+    { img: 'soudure-duo', alt: 'Deux personnes en masque de soudeur travaillent à l’arc dans l’atelier métal.' },
+    { img: 'soudure-groupe', alt: 'Des bénévoles soudent à l’arc, masque sur le visage, dans l’atelier métal du FabLab.' },
+    { img: 'reparation-electronique', alt: 'Gros plan sur les mains d’une personne qui répare un appareil électronique ouvert, un multimètre à côté.' },
     { img: 'batteries-velo', alt: 'Des participants de tous âges réparent ensemble des batteries de vélo électrique.' },
-    { img: 'formation-inkscape', alt: 'Formation à Inkscape : des participants suivent la démonstration projetée sur l’écran de l’atelier.' },
-    { img: 'laser-enfant', alt: 'Un enfant place une pièce dans la découpeuse laser du FabLab.' },
-    { img: 'soudure-groupe', alt: 'Des bénévoles soudent à l’arc, masque sur le visage, dans l’atelier métal du FabLab.' }
+    { img: 'laser-enfant', alt: 'Un enfant place une pièce dans la découpeuse laser du FabLab.' }
   ];
 
   var hero = document.getElementById('hero-b');

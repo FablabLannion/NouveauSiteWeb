@@ -3,59 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FabLab Lannion – Atelier de fabrication ouvert à tous</title>
-  <meta name="description" content="Le FabLab de Lannion est un atelier de fabrication collaboratif ouvert à toutes et à tous : machines de création numérique, outillage, ateliers et accompagnement par des bénévoles.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="FabLab Lannion – Atelier de fabrication ouvert à tous">
-  <meta property="og:description" content="Atelier de fabrication collaboratif ouvert à toutes et à tous : machines de création numérique, outillage, ateliers et accompagnement.">
-  <!-- À FAIRE VALIDER : og:image doit être une URL absolue ; domaine final et image de partage (idéalement 1200×630) à confirmer -->
-  <meta property="og:image" content="https://www.fablab-lannion.org/image/background.png">
-  <meta property="og:locale" content="fr_FR">
+  <title>Accueil – FabLab Lannion</title>
   <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="image/logo/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="image/logo/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="essai-accueil.css">
+  <link rel="stylesheet" href="ateliers.css">
   <script src="navbar.js" defer></script>
 </head>
 <body>
 
 <a href="#contenu" class="lien-evitement">Aller au contenu</a>
 
-<!-- NAVBAR -->
 <nav-bar></nav-bar>
 
+<div class="essai-barre">
+  <strong>Essai du bandeau d'accueil :</strong>
+  <a href="essai-accueil-a.html">Variante A (mosaïque)</a>
+  <a href="index.html" aria-current="page">Variante B (photo au hasard)</a>
+  <button type="button" id="essai-autre-photo" hidden>Photo suivante</button>
+</div>
+
 <main id="contenu">
-<section class="présentation" id="accueil">
-  <div class="présentation-container">
-    <div>
-      <h2>FabLab Lannion</h2>
-      <p>
-Le FabLab de Lannion est un atelier de fabrication collaboratif ouvert à toutes et à tous. 
-        Dans cet atelier vous trouverez de nombreuses machines de création numérique ainsi que de l’outillage.
+
+<section class="hero-b" id="hero-b" aria-labelledby="hero-titre">
+  <div class="hero-b__inner">
+    <div class="hero-b__texte">
+      <p class="hero-surtitre">FabLab Lannion · Atelier partagé</p>
+      <h1 class="hero-titre" id="hero-titre"><span class="hero-titre__groupe">Fabriquer, réparer,</span> <span class="hero-titre__groupe">apprendre, ensemble</span></h1>
+      <p class="hero-accroche">Un atelier ouvert à toutes et à tous, avec des machines numériques, de l'outillage et des bénévoles pour vous accompagner.</p>
+      <ul class="hero-mots" aria-label="Exemples d'activités">
+        <li>Impression 3D</li>
+        <li>Découpe laser</li>
+        <li>Électronique</li>
+        <li>Couture et textile</li>
+        <li>Réparation</li>
+      </ul>
+      <p class="badge-rup">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="m12 5.8 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/><path fill="currentColor" d="M7.6 14.2 6 22l6-2.6 6 2.6-1.6-7.8a8.4 8.4 0 0 1-8.8 0z"/></svg>
+        Association reconnue d'intérêt général
       </p>
-      <p>
-Le FabLab est aussi un espace de médiation numérique et technique où chacun peut trouver sa place et monter en compétence dans une démarche d'éducation populaire.
-      </p>
-      <div class="buttons">
-        <a href="tarifs.html" class="btn">Tarifs</a>
-        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="btn lien-externe">Adhésion<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+      <div class="hero-actions">
+        <a href="#infos" class="btn btn-principal">Venir au FabLab</a>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Adhérer<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion/formulaires/1" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
       </div>
     </div>
+  </div>
 
-    <div class="horaires">
-      <h3>Horaires</h3>
-      <div class="horaire-item"><span>Mercredi</span><strong>18h00 - 23h00</strong></div>
-      <div class="horaire-item"><span>Vendredi</span><strong>12h30 - 17h30</strong></div>
-      <div class="horaire-item"><span>Samedi</span><strong>9h30 - 12h30</strong></div>
+  <!-- Le script ajoute ici l'image de fond tirée au hasard ; sans JS, photo par défaut -->
+  <noscript><img class="hero-b__fond" src="image/accueil/soudure-etincelles-1920.webp" width="1920" height="1280" alt="Des bénévoles soudent à l'arc dans l'atelier : les étincelles jaillissent sous le masque de protection."></noscript>
+  <p class="hero-b__credit" id="hero-b-credit">Photo : FabLab Lannion</p>
+</section>
+<script src="essai-fonds.js"></script>
+
+<section class="infos" id="infos" aria-label="Infos pratiques">
+  <div class="infos-grille">
+    <div class="infos-carte">
+      <h2>Horaires de l'atelier partagé</h2>
+      <dl class="infos-horaires">
+        <dt>Mercredi</dt><dd>18h00 – 23h00</dd>
+        <dt>Vendredi</dt><dd>12h30 – 17h30</dd>
+        <dt>Samedi</dt><dd>9h30 – 12h30 <small>(en autonomie)</small></dd>
+      </dl>
     </div>
+    <div class="infos-carte">
+      <h2>Nous trouver</h2>
+      <p>6 rue du 73ème Territorial<br>22300 Lannion</p>
+      <p><a href="https://www.openstreetmap.org/?mlat=48.7286341&amp;mlon=-3.4629923#map=17/48.7286341/-3.4629923">Voir sur la carte (OpenStreetMap)</a></p>
+    </div>
+    <div class="infos-carte">
+      <h2>Ateliers et formations</h2>
+      <p>Ouverts à tous, sur inscription : <a href="mailto:atelier@fablab-lannion.org">atelier@fablab-lannion.org</a></p>
+      <p>Prix libre sauf mention contraire, matériel fourni. Les enfants viennent accompagnés d'un adulte.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     NOS ATELIERS (directive du président : robots enfants, 3D, remédiation numérique)
+========================== -->
+<section class="ateliers section-fond--teinte-1" id="ateliers" aria-labelledby="ateliers-titre">
+  <div class="ateliers__inner">
+  <h2 id="ateliers-titre">Nos ateliers</h2>
+  <p class="ateliers__intro">Des rendez-vous réguliers pour apprendre en faisant, à tout âge.</p>
+  <!-- À FOURNIR : texte et jours de l'atelier de réparation / remédiation numérique -->
+  <ul class="ateliers__liste">
+    <li class="atelier-carte atelier-carte--violet">
+      <img class="atelier-carte__photo" src="image/accueil/fraiseuse-numerique-960.webp" width="960" height="640" loading="lazy" alt="Une fraiseuse numérique grave un circuit imprimé sur une plaque de cuivre.">
+      <div class="atelier-carte__corps">
+        <h3><a href="club-robotique.html">Club robotique</a></h3>
+        <ul class="pastilles" aria-label="En bref"><li>11 à 14 ans</li><li>Mercredi 14h–16h</li></ul>
+        <p>Conçois un bras robotisé et un robot roulant, et repars avec ce que tu as construit.</p>
+        <p class="atelier-carte__suite" aria-hidden="true">Découvrir le club →</p>
+      </div>
+    </li>
+    <li class="atelier-carte atelier-carte--bleu">
+      <img class="atelier-carte__photo" src="image/accueil/piege-frelon-960.webp" width="960" height="640" loading="lazy" alt="Un piège à frelons imprimé en 3D, posé sur un bocal en verre et tenu à la main.">
+      <div class="atelier-carte__corps">
+        <h3><a href="club-3d.html">Club 3D</a></h3>
+        <ul class="pastilles" aria-label="En bref"><li>Vendredi 19h30–21h</li><li>40 € le trimestre</li></ul>
+        <p>Apprends à modéliser des objets en 3D, puis à les imprimer.</p>
+        <p class="atelier-carte__suite" aria-hidden="true">Découvrir le club →</p>
+      </div>
+    </li>
+    <li class="atelier-carte atelier-carte--vert">
+      <img class="atelier-carte__photo" src="image/accueil/reparation-ordinateur-960.webp" width="960" height="640" loading="lazy" alt="Ordinateurs portables et tour démontés sur une table, avec des outils : des participants les réparent.">
+      <div class="atelier-carte__corps">
+        <h3><a href="partenaires.html">Réparer plutôt que jeter</a></h3>
+        <ul class="pastilles" aria-label="En bref"><li>Repair Café</li><li>Réparation d'ordinateurs</li></ul>
+        <p>Un objet ou un ordinateur en panne ? Des bénévoles et des partenaires vous aident à le réparer.</p>
+        <p class="atelier-carte__suite" aria-hidden="true">Voir les partenaires →</p>
+      </div>
+    </li>
+  </ul>
   </div>
 </section>
 
 <!-- =========================
      PLANNING CETTE SEMAINE
 ========================== -->
-<section class="semaine-section-block">
+<section class="semaine-section-block section-fond--teinte-2">
   <div class="container">
     <h2>Cette semaine au FabLab</h2>
     <p class="planning-sous-titre">Retrouvez les ateliers et événements prévus cette semaine.</p>
@@ -66,9 +135,9 @@ Le FabLab est aussi un espace de médiation numérique et technique où chacun p
   </div>
 </section>
 
-<section class="services-section">
+<section class="services-section section-fond--accent">
   <div class="services-title">
-    <h2>Au FabLab, vous pouvez…</h2>
+    <h2>Ce que vous pouvez faire au FabLab</h2>
   </div>
   <div class="services-grid">
     <div class="service-card">
@@ -93,34 +162,9 @@ Le FabLab est aussi un espace de médiation numérique et technique où chacun p
     </div>
   </div>
 </section>
-  
-<!-- ========================= On met de coté les blocs machines, redondance ?
-<section class="machines-section" id="machines">
-  <div class="container">
-    <div class="section-title">
-      <h2>Nos Machines</h2>
-      <p>Découvrez les équipements disponibles au FabLab.</p>
-    </div>
-    <div class="cards collapsed" id="machinesList">
-      <div class="card machine-card">
-        <div class="machine-image"><img src="image/3d.jpg" alt="machine 3D"></div>
-        <div class="machine-content"><h3>Imprimante 3D</h3><p>Réalisez des prototypes, pièces et objets personnalisés grâce à l'impression 3D.</p></div>
-      </div>
-      <div class="card machine-card">
-        <div class="machine-image"><img src="image/3d.jpg" alt="machine 3D"></div>
-        <div class="machine-content"><h3>Imprimante 3D</h3><p>Réalisez des prototypes, pièces et objets personnalisés grâce à l'impression 3D.</p></div>
-      </div>
-      <div class="card machine-card">
-        <div class="machine-image"><img src="image/3d.jpg" alt="machine 3D"></div>
-        <div class="machine-content"><h3>Imprimante 3D</h3><p>Réalisez des prototypes, pièces et objets personnalisés grâce à l'impression 3D.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-========================== -->
+
 </main>
 
-<!-- FOOTER -->
 <div id="footer"></div>
 <script>
   fetch("Footer.html").then(r=>r.text()).then(d=>{document.getElementById("footer").innerHTML=d;});

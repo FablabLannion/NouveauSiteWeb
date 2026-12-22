@@ -140,12 +140,12 @@
 /* Voile : sombre derrière le texte uniquement (≥ 0.7 d'opacité sous le texte → contraste du blanc ≥ 6:1) */
 .hero-b::before {
   content:""; position:absolute; inset:0; z-index:-1;
-  /* Mobile : photo bien visible en haut, voile ≥ 0.85 sous le texte */
+  /* (Mobile : voile supprimé, voir plus bas) */
   background:linear-gradient(to top, rgba(17,25,28,.94) 0%, rgba(17,25,28,.86) calc(100% - 14rem), rgba(17,25,28,.1) 100%);
 }
 .hero-b__inner {
   width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
-  padding-block:13rem 4.5rem; /* les 13rem du haut laissent voir la photo */
+  padding-block:13rem 4.5rem; /* ≥ 56rem seulement : sur mobile la photo est au-dessus, voir plus bas */
 }
 .hero-b__texte { max-width:38rem; }
 /* Titre un peu plus petit que la variante A : « apprendre, ensemble » doit tenir sur une ligne dans la colonne de texte */
@@ -162,6 +162,27 @@
   font-size:0.75rem; line-height:1.4;
 }
 .hero-b__credit a { color:var(--color-bleu-clair); }
+
+/* Mobile : photo entière (3:2, sans recadrage ni voile) au-dessus, texte dessous.
+   Le texte n'est plus sur la photo : fond et couleurs suivent le thème choisi (comme la variante A).
+   Le crédit se cale en bas à droite de la photo (hauteur de la photo = 2/3 de la largeur du hero). */
+@media (max-width:55.99rem) {
+  /* padding-block:0 : la règle générale « section { padding-block } » de style.css laissait une bande sombre au-dessus de la photo */
+  .hero-b { container-type:inline-size; flex-direction:column; align-items:stretch; min-height:0; padding-block:0; }
+  .hero-b::before { display:none; }
+  .hero-b__fond {
+    position:static; order:-1; flex:none; z-index:auto;
+    height:auto; aspect-ratio:3 / 2;
+  }
+  .hero-b { background:var(--bg-alt); color:var(--text); }
+  .hero-b .hero-titre { color:var(--heading); }
+  .hero-b .hero-surtitre { color:var(--link); }
+  .hero-b .hero-accroche,
+  .hero-b .hero-mots { color:var(--text-2); }
+  .hero-b .btn-secondaire { color:inherit; }
+  .hero-b__inner { padding-block:1.75rem 3rem; }
+  .hero-b__credit { top:calc(100cqw * 2 / 3); bottom:auto; transform:translateY(-100%); }
+}
 
 @media (min-width:56rem) {
   .hero-b { align-items:center; }

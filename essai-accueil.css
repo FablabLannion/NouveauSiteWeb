@@ -74,6 +74,13 @@
 .infos-carte p { margin-bottom:0.5rem; }
 .infos-carte a { color:var(--link); }
 @media (min-width:48rem) { .infos-grille { grid-template-columns:repeat(3, 1fr); } }
+.infos-carte address { font-style:normal; margin-bottom:0.5rem; }
+
+.infos-acces { margin-top:0.75rem; }
+.infos-acces summary { cursor:pointer; font-weight:700; color:var(--link); }
+.infos-acces summary:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+.infos-acces ol { margin:0 0 0.5rem; padding-left:1.25rem; display:grid; gap:0.5rem; }
+.infos-acces p { margin-top:0.75rem; }
 
 /* =========================================================
    VARIANTE A — texte + mosaïque de photos

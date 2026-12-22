@@ -22,5 +22,6 @@
 :root {
   --font-titres: "Fredoka", var(--font-systeme);
   --espacement-titres: 0.02em; /* proche du logo */
+  --graisse-titres: 600; /* SemiBold (700 = Bold) */
   /* --font-texte: "Fredoka", var(--font-systeme); */
 }

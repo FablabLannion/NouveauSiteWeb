@@ -20,7 +20,7 @@
 
 /* ---------- Éléments communs aux deux variantes ---------- */
 .hero-surtitre {
-  font-family:var(--font-titres); font-weight:700; font-size:1rem;
+  font-family:var(--font-titres); font-weight:var(--graisse-titres, 700); font-size:1rem;
   letter-spacing:0.04em; text-transform:uppercase; margin-bottom:0.75rem;
 }
 .hero-titre {

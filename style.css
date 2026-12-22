@@ -56,6 +56,8 @@
   --espace-section: clamp(3rem, 7vw, 5rem);
   --gouttiere: 1rem; /* marge latérale minimale, à toutes les largeurs */
   --largeur-max: 81.25rem;
+  /* largeur commune de toutes les sections : bord gauche aligné partout */
+  --largeur-contenu: min(90%, 100% - 2 * var(--gouttiere), var(--largeur-max));
   --hauteur-navbar: 5.3rem;
 }
 
@@ -253,7 +255,7 @@ body {
    GLOBAL
 ========================================================= */
 
-.container { width:min(90%, 100% - 2 * var(--gouttiere)); max-width:var(--largeur-max); margin:auto; }
+.container { width:var(--largeur-contenu); margin:auto; }
 section { padding-block:var(--espace-section); }
 
 /* Texte réservé aux lecteurs d'écran */
@@ -301,7 +303,7 @@ p  { color:var(--text-3); font-size:1.125rem; font-weight:400; }
 }
 
 .navbar-container {
-  width:90%; max-width:1300px; margin:auto;
+  width:var(--largeur-contenu); margin:auto;
   height:85px; display:flex; align-items:center; justify-content:space-between;
 }
 
@@ -364,7 +366,7 @@ button, .btn {
   display:flex; align-items:center; justify-content:center; text-align:center;
 }
 .présentation-container {
-  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  width:var(--largeur-contenu); margin-inline:auto;
   position:relative; z-index:2;
   display:flex; flex-direction:column; justify-content:center; align-items:center;
 }
@@ -405,12 +407,12 @@ button, .btn {
 ========================================================= */
 
 .services-section { text-align:center; background:var(--services-bg); }
-.services-title { width:min(90%, 100% - 2 * var(--gouttiere)); margin:0 auto 2.5rem; }
+.services-title { width:var(--largeur-contenu); margin:0 auto 2.5rem; }
 .services-title h2 { font-size:3rem; margin-bottom:15px; }
 .services-title p { color:var(--text-3); }
 
 .services-grid {
-  width:min(90%, 100% - 2 * var(--gouttiere)); max-width:75rem; margin:auto;
+  width:var(--largeur-contenu); margin:auto;
   display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;
 }
 .service-card {
@@ -646,7 +648,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 
 .footer { border-top:1px solid var(--footer-border); background:var(--footer-bg); }
 .footer-container {
-  width:80%; max-width:1300px; margin:auto; padding:40px 0;
+  width:var(--largeur-contenu); margin:auto; padding:40px 0;
   display:grid; grid-template-columns:2fr 1fr 1fr; gap:50px;
 }
 .footer h3, .footer h4 { margin-bottom:20px; color:var(--heading); }

@@ -6,7 +6,7 @@
 
 /* ---------- Section de l'accueil ---------- */
 .ateliers { padding-block:var(--espace-section); background:var(--bg-alt); }
-.ateliers__inner { width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto; }
+.ateliers__inner { width:var(--largeur-contenu); margin-inline:auto; }
 .ateliers h2 { font-size:clamp(1.6rem, 4vw, 2.25rem); margin-bottom:0.5rem; }
 .ateliers__intro { color:var(--text-2); max-width:40rem; margin-bottom:1.75rem; }
 .ateliers__liste { list-style:none; margin:0; padding:0; display:grid; gap:1.25rem; }

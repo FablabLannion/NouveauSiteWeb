@@ -59,7 +59,7 @@
 /* ---------- Infos pratiques (commun) ---------- */
 .infos { padding-block:var(--espace-section); background:var(--bg); }
 .infos-grille {
-  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  width:var(--largeur-contenu); margin-inline:auto;
   display:grid; gap:1.25rem;
 }
 .infos-carte {
@@ -90,7 +90,7 @@
   padding-block:clamp(2rem, 6vw, 4.5rem);
 }
 .hero-a__inner {
-  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  width:var(--largeur-contenu); margin-inline:auto;
   display:grid; gap:clamp(2rem, 5vw, 3.5rem); align-items:center;
 }
 .hero-a .hero-surtitre { color:var(--link); }
@@ -151,7 +151,7 @@
   background:linear-gradient(to top, rgba(17,25,28,.94) 0%, rgba(17,25,28,.86) calc(100% - 14rem), rgba(17,25,28,.1) 100%);
 }
 .hero-b__inner {
-  width:min(100% - 2 * var(--gouttiere), var(--largeur-max)); margin-inline:auto;
+  width:var(--largeur-contenu); margin-inline:auto;
   padding-block:13rem 4.5rem; /* ≥ 56rem seulement : sur mobile la photo est au-dessus, voir plus bas */
 }
 .hero-b__texte { max-width:38rem; }

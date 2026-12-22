@@ -1,54 +1,45 @@
 <!-- =========================================================
-        FOOTER
-    ========================================================== -->
+        FOOTER (injecté par fetch sur chaque page)
+     ========================================================= -->
 <footer class="footer">
+  <div class="footer-bandeau">
 
-        <div class="footer-container">
+    <div class="footer-bloc footer-bloc--accent">
+      <h2 class="footer-titre">FabLab Lannion</h2>
+      <p>Espace collaboratif de fabrication, de médiation numérique et technique, de création et d'innovation.</p>
+      <p class="footer-statut">Association d'intérêt général</p>
+      <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion/formulaires/1" target="_blank" rel="noopener noreferrer" class="footer-don lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+    </div>
 
-            <div class="footer-left">
+    <nav class="footer-bloc footer-bloc--pages" aria-labelledby="footer-titre-nav">
+      <h2 id="footer-titre-nav" class="footer-titre">Pages du site</h2>
+      <ul class="footer-liste">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="partenaires.html">Partenaires</a></li>
+      </ul>
+    </nav>
 
-            <h3>FabLab Lannion</h3>
+    <div class="footer-bloc footer-bloc--web">
+      <h2 class="footer-titre">En ligne</h2>
+      <ul class="footer-liste">
+        <li><a href="https://framateam.org/fablab-lannion/channels/town-square" target="_blank" rel="noopener noreferrer" class="lien-externe">Discutons ! (Framateam)<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://github.com/FablabLannion" target="_blank" rel="noopener noreferrer" class="lien-externe">Le FabLab sur GitHub<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
 
-            <p>
-                Espace collaboratif de fabrication, de médiation numérique et technique,
-                de création et d'innovation.
-            </p>
+    <div class="footer-bloc footer-bloc--contact">
+      <h2 class="footer-titre">Contact</h2>
+      <address>
+        6 rue du 73ème Territorial<br>22300 Lannion
+      </address>
+      <ul class="footer-liste">
+        <li><a href="mailto:contact@fablab-lannion.org">contact@fablab-lannion.org</a></li>
+        <li><a href="https://www.openstreetmap.org/?mlat=48.7286341&amp;mlon=-3.4629923#map=17/48.7286341/-3.4629923" target="_blank" rel="noopener noreferrer" class="lien-externe">Voir sur la carte (OpenStreetMap)<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
 
-            </div>
-
-            <div class="footer-links">
-
-            <h4>Navigation</h4>
-
-            <a href="index.html">Accueil</a>
-            <a href="actualites.html">Actualités</a>
-            <a href="tarifs.html">Tarifs</a>
-            <a href="partenaires.html">Partenaires</a>
-            <a href="https://framateam.org/fablab-lannion/channels/town-square" target="_blank" rel="noopener noreferrer" class="lien-externe">Discutons !<span class="sr-only"> (nouvel onglet)</span></a>
-
-            </div>
-
-            <div class="footer-contact">
-
-            <h4>Contact</h4>
-
-            <p>6 rue du 73ème Territorial, Lannion, Bretagne</p>
-            <p>contact@fablab-lannion.org</p>
-
-            <a
-              href="https://www.openstreetmap.org/?mlat=48.7286341&mlon=-3.4629923#map=15/48.7286341/-3.4629923"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-map-link lien-externe"
-            >
-              <span aria-hidden="true">📍</span> Voir sur la carte (OpenStreetMap)<span class="sr-only"> (nouvel onglet)</span>
-            </a>
-
-            </div>
-
-        </div>
-        <div class="footer-bottom">
-            © 2026 FabLab Lannion — Licence MIT 3.0
-        </div>
-
-    </footer>
+  </div>
+  <p class="footer-bas">© 2026 FabLab Lannion</p>
+</footer>

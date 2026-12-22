@@ -39,7 +39,7 @@
   background:color-mix(in srgb, currentColor 12%, transparent); /* étiquette : ni contour ni pilule, pour ne pas ressembler à un bouton */
 }
 
-/* Badge « utilité publique » : texte foncé sur vert (charte : ✅) */
+/* Badge « intérêt général » : texte foncé sur vert (charte : ✅) */
 .badge-rup {
   display:inline-flex; align-items:center; gap:0.5rem;
   padding:0.45rem 1rem 0.45rem 0.6rem; margin-bottom:1.75rem;

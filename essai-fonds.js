@@ -12,7 +12,7 @@
     { img: 'soudure-groupe', alt: 'Des bénévoles soudent à l’arc, masque sur le visage, dans l’atelier métal du FabLab.' },
     { img: 'reparation-electronique', alt: 'Gros plan sur les mains d’une personne qui répare un appareil électronique ouvert, un multimètre à côté.' },
     { img: 'batteries-velo', alt: 'Des participants de tous âges réparent ensemble des batteries de vélo électrique.' },
-    { img: 'laser-enfant', alt: 'Un enfant place une pièce dans la découpeuse laser du FabLab.' }
+    { img: 'atelier-enceinte', alt: 'Un jeune monte une enceinte en bois découpé au laser, sur un établi couvert de fils et de composants.' }
   ];
 
   var hero = document.getElementById('hero-b');

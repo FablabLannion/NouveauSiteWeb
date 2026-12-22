@@ -476,28 +476,6 @@ button, .btn {
 .machine-image img { width:100%; height:100%; object-fit:cover; }
 
 /* =========================================================
-   PROJECTS / SLIDER
-========================================================= */
-
-.PROJETS { padding-bottom:60px; text-align:center; background:var(--bg); }
-.projets-header { margin-bottom:60px; }
-.projets-header p { margin-top:15px; color:var(--text-3); }
-
-.projets-slider {
-  overflow:hidden;
-  mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
-}
-.projets-track {
-  display:flex; gap:25px; width:max-content;
-  animation:slide 35s linear infinite;
-}
-.projets-track img {
-  width:420px; height:260px; object-fit:cover;
-  border-radius:28px; box-shadow:0 10px 30px rgba(0,0,0,0.25);
-}
-@keyframes slide { from{transform:translateX(0);} to{transform:translateX(-50%);} }
-
-/* =========================================================
    PORTFOLIO
 ========================================================= */
 
@@ -1077,7 +1055,6 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   .présentation h2 { font-size:3.5rem; }
   .cards, .portfolio-grid { grid-template-columns:1fr; }
   .blog-post { flex-direction:column; text-align:center; }
-  .projets-track img { width:300px; height:200px; }
   .horaires { width:100%; }
   .tarifs h1 { font-size:3.25rem; }
 }

@@ -22,7 +22,6 @@ class NavBar extends HTMLElement {
 
           <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
-            <a href="projets.html">Projets</a>
             <a href="actualites.html">Actualités</a>
             <a href="tarifs.html">Tarifs</a>
             <a href="partenaires.html">Partenaires</a>

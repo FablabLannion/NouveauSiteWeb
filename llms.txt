@@ -18,5 +18,6 @@
 ## Optional
 
 - [Partenaires](https://www.fablab-lannion.org/partenaires.html)
+- [Contacts](https://www.fablab-lannion.org/contacts.html)
 - [Mentions légales](https://www.fablab-lannion.org/mentions-legales.html)
 - [Code source sur GitHub](https://github.com/FablabLannion)

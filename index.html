@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accueil – FabLab Lannion</title>
+  <title>FabLab Lannion – Atelier partagé : impression 3D, découpe laser, réparation</title>
+  <meta name="description" content="Le FabLab de Lannion est un atelier associatif ouvert à tous : impression 3D, découpe laser, électronique, réparation, avec des bénévoles pour vous guider.">
+  <link rel="canonical" href="https://www.fablab-lannion.org/">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="fonts.css">
@@ -50,8 +52,8 @@
     </div>
   </div>
 
-  <!-- Le script ajoute ici l'image de fond tirée au hasard ; sans JS, photo par défaut -->
-  <noscript><img class="hero-b__fond" src="image/accueil/soudure-etincelles-1920.webp" width="1920" height="1280" alt="Des bénévoles soudent à l'arc dans l'atelier : les étincelles jaillissent sous le masque de protection."></noscript>
+  <!-- Photo par défaut dans le HTML (robots, sans JS) ; le script la remplace par une photo tirée au hasard -->
+  <img class="hero-b__fond" id="hero-b-fond" src="image/accueil/soudure-etincelles-1920.webp" srcset="image/accueil/soudure-etincelles-960.webp 960w, image/accueil/soudure-etincelles-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" alt="Des bénévoles soudent à l'arc dans l'atelier : les étincelles jaillissent sous le masque de protection.">
   <p class="hero-b__credit" id="hero-b-credit">Photo : FabLab Lannion</p>
 </section>
 <script src="essai-fonds.js"></script>

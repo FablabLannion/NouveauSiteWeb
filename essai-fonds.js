@@ -23,20 +23,20 @@
   function lire() { try { return parseInt(localStorage.getItem(CLE), 10); } catch (e) { return NaN; } }
   function ecrire(i) { try { localStorage.setItem(CLE, String(i)); } catch (e) { /* stockage indisponible */ } }
 
-  var img = document.createElement('img');
-  img.decoding = 'async';
-  img.setAttribute('fetchpriority', 'high');
-  hero.appendChild(img);
+  // L'image par défaut (FONDS[0]) est déjà dans le HTML : on la réutilise
+  var img = document.getElementById('hero-b-fond');
+  if (!img) return;
 
   function afficher(i) {
     var f = FONDS[i];
+    ecrire(i);
+    if (img.src.indexOf(f.img + '-') !== -1) return; // déjà affichée
     img.className = 'hero-b__fond';
     img.alt = f.alt;
     img.srcset = D + f.img + '-960.webp 960w, ' + D + f.img + '-1920.webp 1920w';
     img.sizes = '100vw';
     img.src = D + f.img + '-1920.webp';
     credit.textContent = 'Photo : FabLab Lannion';
-    ecrire(i);
   }
 
   // Tirage au hasard, jamais deux fois la même photo d'affilée

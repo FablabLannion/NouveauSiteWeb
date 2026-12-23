@@ -715,7 +715,14 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 .footer-bloc--accent .footer-don:hover { background:var(--color-blanc); color:var(--color-bleu-fonce); }
 
-.footer-bas { margin:0; padding:1.5rem var(--gouttiere); text-align:center; font-size:0.875rem; color:var(--text-muted); }
+.footer-bas {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem 1.5rem;
+  padding:1.5rem var(--gouttiere); font-size:0.875rem; color:var(--text-muted);
+}
+.footer-bas p, .footer-bas ul { margin:0; font-size:inherit; }
+.footer-bas ul { list-style:none; padding:0; }
+.footer-bas a { color:var(--link); text-decoration:underline; text-underline-offset:0.15em; }
+.footer-bas a:hover { text-decoration-thickness:2px; }
 
 @media (min-width:56rem) {
   .footer { padding-block-start:2.5rem; }
@@ -1220,3 +1227,22 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   .infos-planning { grid-template-columns: 1fr 1.4fr 1fr; }
   .infos-bloc + .infos-bloc { border-top: 0; border-left: 1px solid #eee; }
 }
+
+/* ---------- Pages de texte (mentions légales…) ---------- */
+.page-texte { padding-block:var(--espace-section); background:var(--bg); }
+.page-texte__inner {
+  width:min(100% - 2 * var(--gouttiere), 60rem); margin-inline:auto;
+  display:grid; gap:clamp(1.5rem, 4vw, 2.5rem);
+}
+.page-texte h1 { font-size:clamp(2rem, 6vw, 3.25rem); line-height:1.1; margin:0; text-wrap:balance; }
+.bloc-texte {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  padding:clamp(1.25rem, 4vw, 2rem); line-height:1.6;
+}
+.bloc-texte h2 { font-size:1.5rem; margin:0 0 0.75rem; }
+.bloc-texte h3 { font-size:1.1rem; margin:1.5rem 0 0.5rem; }
+.bloc-texte ul { margin:0.75rem 0; padding-left:1.25rem; }
+.bloc-texte li { font-size:1.125rem; color:var(--text-3); }
+.bloc-texte li + li { margin-top:0.35rem; }
+.bloc-texte > :last-child { margin-bottom:0; }
+.bloc-texte a { color:var(--link); }

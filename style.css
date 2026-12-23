@@ -89,7 +89,6 @@
   --scrollbar-thumb: var(--color-ardoise);
   --machine-img-bg: var(--color-ardoise-900);
   --machine-img-border: rgba(255,255,255,0.12);
-  --portfolio-bg: var(--color-ardoise-900);
   --services-bg: var(--color-ardoise-950);
   --tarif-header-bg: rgba(255,255,255,0.05);
   --tarif-note-bg: rgba(255,255,255,0.03);
@@ -144,7 +143,6 @@
   --scrollbar-thumb: var(--color-ardoise-400);
   --machine-img-bg: var(--color-ardoise-50);
   --machine-img-border: var(--color-ardoise-200);
-  --portfolio-bg: var(--color-ardoise-50);
   --services-bg: var(--color-ardoise-50);
   --tarif-header-bg: var(--color-ardoise-100);
   --tarif-note-bg: var(--color-violet-50);
@@ -199,7 +197,6 @@
     --scrollbar-thumb: var(--color-ardoise-400);
     --machine-img-bg: var(--color-ardoise-50);
     --machine-img-border: var(--color-ardoise-200);
-    --portfolio-bg: var(--color-ardoise-50);
     --services-bg: var(--color-ardoise-50);
     --tarif-header-bg: var(--color-ardoise-100);
     --tarif-note-bg: var(--color-violet-50);
@@ -453,25 +450,39 @@ button, .btn {
 .machine-image img { width:100%; height:100%; object-fit:cover; }
 
 /* =========================================================
-   PORTFOLIO
+   PARTENAIRES
+   La page réutilise le gabarit de Tarifs (.tarifs, .tarifs-section,
+   .tarifs-sommaire, .tarifs-suite, .tarifs-bouton) : seules les cartes sont propres.
 ========================================================= */
 
-.portfolio-section { background:var(--portfolio-bg); display:flex; justify-content:center; }
-.portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+/* Repère de couleur par groupe (décoratif : le titre nomme le groupe).
+   Réutilise les couleurs --famille-* de Tarifs. */
+.partenaires-groupe--partenaires { --famille: var(--famille-textile); } /* vert */
+.partenaires-groupe--soutiens    { --famille: var(--famille-3d); }      /* bleu */
 
-.portfolio-card {
-  background:var(--bg-card); border-radius:28px; overflow:hidden;
-  border:1px solid var(--border); transition:0.4s;
+/* Mobile d'abord : une colonne, deux dès 36,25rem, trois dès 56,25rem */
+.partenaires-grid {
+  list-style:none; padding:0; margin:0;
+  display:grid; grid-template-columns:1fr; gap:1rem;
 }
-.portfolio-card:hover {
-  transform:translateY(-10px);
-  border-color:var(--card-hover-border);
-  box-shadow:0 15px 50px var(--card-hover-shadow);
+/* Carte non cliquable : pas d'effet de survol */
+.partenaire-card {
+  display:flex; flex-direction:column; overflow:hidden; border-radius:1.25rem;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-top:0.375rem solid var(--famille, var(--text-muted));
 }
-.portfolio-card img { width:100%; height:240px; object-fit:cover; }
-.portfolio-content { padding:30px; }
-.portfolio-content h3 { margin-bottom:12px; }
-.portfolio-content p { color:var(--text-3); }
+/* Logos fournis sur fond blanc : zone blanche dans les deux thèmes */
+.partenaire-logo {
+  display:flex; align-items:center; justify-content:center;
+  height:8rem; padding:1rem 1.5rem;
+  background:var(--color-blanc); border-bottom:1px solid var(--border);
+}
+.partenaire-logo img { width:auto; height:auto; max-width:100%; max-height:100%; }
+.partenaire-card h3 { padding:1.25rem 1.25rem 0; font-size:1.25rem; line-height:1.3; color:var(--heading); }
+.partenaire-card h3:last-child { padding-bottom:1.5rem; }
+.partenaire-card p { padding:0.5rem 1.25rem 1.5rem; font-size:1rem; line-height:1.5; color:var(--text-3); }
+@media (min-width:36.25rem) { .partenaires-grid { grid-template-columns:repeat(2,1fr); } }
+@media (min-width:56.25rem) { .partenaires-grid { grid-template-columns:repeat(3,1fr); gap:1.5rem; } }
 
 /* =========================================================
    ACTUALITÉS
@@ -551,8 +562,7 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 
 
 /* Titres de section alignés à gauche, comme les sous-titres et les tableaux,
-   et moins grands (écart h2/h3 réduit). .section-title est partagé avec
-   partenaires.html : surcharge limitée aux sections de tarifs. */
+   et moins grands (écart h2/h3 réduit). Sections de tarifs et de partenaires. */
 .tarifs-section .section-title {
   align-items:flex-start; text-align:left; max-width:none; margin:0 0 2rem;
 }
@@ -1241,7 +1251,7 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 @media(max-width:1100px) {
   h1 { font-size:3.625rem; }
   h2 { font-size:2.5rem; }
-  .cards, .portfolio-grid { grid-template-columns:repeat(2,1fr); }
+  .cards { grid-template-columns:repeat(2,1fr); }
   .text p { margin:auto; }
 }
 
@@ -1279,7 +1289,7 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 @media(max-width:700px) {
   h1 { font-size:2.625rem; }
   h2 { font-size:2.125rem; }
-  .cards, .portfolio-grid { grid-template-columns:1fr; }
+  .cards { grid-template-columns:1fr; }
   .blog-post { flex-direction:column; text-align:center; }
   .horaires { width:100%; }
 }

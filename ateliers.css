@@ -55,6 +55,10 @@
 .atelier-page figure { margin:0; }
 .atelier-page figure img { display:block; width:100%; height:auto; border-radius:1rem; }
 .atelier-page figcaption { margin-top:0.5rem; font-size:0.8rem; color:var(--text-2); }
+.atelier-affiche { margin:0; }
+.atelier-affiche a { display:inline-flex; flex-direction:column; gap:0.5rem; max-width:15rem; color:var(--link); font-weight:600; }
+.atelier-affiche img { display:block; width:100%; height:auto; border-radius:0.5rem; box-shadow:0 0.25rem 1rem rgb(0 0 0 / 0.15); }
+.atelier-affiche a:hover span { text-decoration:none; }
 .atelier-page figcaption a { color:var(--link); }
 .atelier-bloc {
   background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;

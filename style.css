@@ -567,6 +567,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   color: var(--heading);
 }
 .tarifs p { max-width:700px; margin:auto; color:var(--text-3); }
+.tarifs p + p { margin-top:1rem; }
 
 .container-page { width:90%; max-width:1300px; margin:auto; }
 .tarifs-section { padding:60px 0; background:var(--bg); }
@@ -614,7 +615,18 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   margin-top:20px; padding:18px 24px; border-radius:14px;
   background:var(--tarif-note-bg); border:1px solid var(--tarif-note-border);
 }
-.tarif-note p { color:var(--tarif-note-color); font-size:0.9375rem; }
+.tarif-note ul { padding-left:1.25rem; display:flex; flex-direction:column; gap:0.5rem; }
+.tarif-note li { color:var(--tarif-note-color); font-size:0.9375rem; line-height:1.5; }
+
+/* Sous-blocs « Utilisation des machines » / « Matière première » */
+.tarifs-sous-titre { margin-top:3rem; }
+.tarifs-sous-titre + .service-cards { margin-top:1rem; }
+.section-title + .tarifs-sous-titre { margin-top:0; }
+
+/* Liens dans le contenu des tarifs (pas de couleur de lien globale) */
+.tarifs a, .adhesion-card a, .tarif-note a {
+  color:var(--link); text-decoration:underline; text-underline-offset:0.15em;
+}
 
 .adhesion-grid { margin-top:50px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
 .adhesion-card {
@@ -636,6 +648,9 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   -webkit-text-fill-color: var(--prix-fill);
   color: var(--link);
 }
+
+/* Prix remplacé par un texte (« Nous contacter ») */
+.prix--texte { font-size:2rem; line-height:1.2; margin:2.25rem 0; }
 
 .adhesion-cta { margin-top:50px; display:flex; justify-content:center; }
 .adhesion-cta a {

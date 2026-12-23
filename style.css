@@ -389,13 +389,9 @@ button, .btn {
 .service-card {
   text-align:left; /* texte long : aligné à gauche, plus lisible que centré */
   background:var(--bg-card); border:1px solid var(--border);
-  border-radius:30px; overflow:hidden; transition:0.4s;
+  border-radius:30px; overflow:hidden;
 }
-.service-card:hover {
-  transform:translateY(-10px);
-  border-color:var(--card-hover-border);
-  box-shadow:0 15px 50px var(--card-hover-shadow);
-}
+/* Pas d'effet au survol : la carte n'est pas cliquable (ne pas suggérer une interaction) */
 /* Icône décorative : SVG inline en fill="currentColor", colorée par variable de la charte */
 .service-icone {
   display:flex; align-items:center; justify-content:center;

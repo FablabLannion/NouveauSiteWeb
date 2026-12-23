@@ -274,10 +274,12 @@ section { padding-block:var(--espace-section); }
 }
 .lien-evitement:focus { transform:translateY(0); }
 
-/* Lien vers un site externe (nouvel onglet) : icône décorative, non lue */
+/* Lien vers un site externe (nouvel onglet) : icône décorative, non lue.
+   Boîte inline vide (pas inline-block) : aucune opportunité de coupure
+   avant l'icône, qui reste collée au dernier mot. */
 .lien-externe::after {
-  content:""; display:inline-block; width:0.75em; height:0.75em; margin-left:0.3em;
-  vertical-align:baseline; background:currentColor;
+  content:""; display:inline; padding-left:0.75em; margin-left:0.3em;
+  background:currentColor;
   -webkit-mask:url("image/icone-externe.svg") center / contain no-repeat;
   mask:url("image/icone-externe.svg") center / contain no-repeat;
 }
@@ -678,6 +680,25 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 .footer-liste { list-style:none; margin:0; padding:0; }
 .footer-liste li + li { margin-top:0.5rem; }
+
+/* Logo du réseau devant le lien (décoratif : le nom est écrit en clair).
+   Boîte inline vide : couleur du lien, pas de coupure entre logo et texte. */
+.lien-reseau::before {
+  content:""; display:inline; padding-left:1em; margin-right:0.45em;
+  background:currentColor;
+  -webkit-mask:var(--icone-reseau) center / contain no-repeat;
+  mask:var(--icone-reseau) center / contain no-repeat;
+}
+/* Retrait négatif : les lignes suivantes s'alignent sous le texte, pas sous le logo
+   (1.45em = largeur du logo + marge). Sans :has(), simple retour à la ligne normal. */
+.footer-liste li:has(> .lien-reseau) { padding-left:1.45em; text-indent:-1.45em; }
+.lien-reseau--discussion { --icone-reseau:url("image/reseaux/discussion.svg"); }
+.lien-reseau--github     { --icone-reseau:url("image/reseaux/github.svg"); }
+.lien-reseau--instagram  { --icone-reseau:url("image/reseaux/instagram.svg"); }
+.lien-reseau--facebook   { --icone-reseau:url("image/reseaux/facebook.svg"); }
+.lien-reseau--linkedin   { --icone-reseau:url("image/reseaux/linkedin.svg"); }
+.lien-reseau--tiktok     { --icone-reseau:url("image/reseaux/tiktok.svg"); }
+.lien-reseau--x          { --icone-reseau:url("image/reseaux/x.svg"); }
 .footer-bloc a { color:var(--link); text-decoration:underline; text-underline-offset:0.15em; }
 .footer-bloc a:hover { text-decoration-thickness:2px; }
 

@@ -915,8 +915,36 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .planning-mensuel-section .planning-sous-titre {
   color: var(--text-3);
   font-size: 1.0625rem;
-  margin-bottom: 50px;
+  margin-bottom: 0.5rem;
 }
+.planning-inscription {
+  color: var(--text-3);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+.planning-inscription a {
+  color: var(--link);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Couleurs des catégories de l'agenda : SEUL endroit où les modifier.
+   Elles viennent de l'outil externe du planning (clés "color" de planning-data.json),
+   sont hors charte et identiques en thème clair et sombre.
+   Utilisées par les vignettes de l'agenda et par les pastilles de légende du bandeau infos. */
+:root {
+  --planning-teal:   #1ABFBF;
+  --planning-pink:   #E8366F;
+  --planning-violet: #9E4BA8;
+  --planning-green:  #73A841;
+  --planning-navy:   #394C53;
+}
+.planning-couleur--teal   { background-color: var(--planning-teal); }
+.planning-couleur--pink   { background-color: var(--planning-pink); }
+.planning-couleur--violet { background-color: var(--planning-violet); }
+.planning-couleur--green  { background-color: var(--planning-green); }
+.planning-couleur--navy   { background-color: var(--planning-navy); }
 
 /* Carte principale du planning */
 .planning-card-site {
@@ -932,17 +960,27 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 /* En-tête de la carte */
 .planning-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 1rem 1.5rem;
   padding: 28px 36px;
   background: var(--color-ardoise);
   border-bottom: 4px solid var(--color-violet);
   color: var(--color-blanc); /* 9:1 */
 }
+/* Mois + « au » + logo : un bloc insécable, aligné sur la ligne de base du mois */
+.planning-card-titre {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
 .planning-card-mois {
-  font-size:2rem;
-  font-weight: 800;
+  font-family: var(--font-titres);
+  font-size: 2rem;
+  font-weight: var(--graisse-titres, 700);
   letter-spacing: var(--espacement-titres);
+  line-height: 1;
 }
 /* En-tête toujours sur fond ardoise → version à texte blanc */
 .planning-card-logo { height: 2rem; width: auto; }
@@ -966,10 +1004,12 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   border-bottom: 1px solid var(--border);
 }
 .planning-col-head h3 {
-  font-size:1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--heading);
-  text-align: center;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .planning-col-body {
   display: flex;
@@ -978,42 +1018,50 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   padding: 16px;
 }
 .planning-week-row {
-  min-height: 90px;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
 }
+/* Jour sans événement : petite pastille en haut de la case */
 .planning-week-empty {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.02);
-  border: 1px dashed var(--border-2);
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  /* Discret, convention « inactif » (comme l'affiche) : italique, texte grisé, pointillés.
+     --text-muted reste AA (5,4:1 en clair, 6,3:1 en sombre) : la date doit rester lisible. */
+  background: transparent;
+  border: 1px dashed var(--border);
   color: var(--text-muted);
-  font-size:0.875rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-style: italic;
+  font-weight: 400;
 }
 
-/* Carte événement (mois) */
+/* Carte événement (mois) : date au-dessus de l'image à gauche, texte à droite */
 .planning-ev-card {
   width: 100%;
-  min-width: 0;   /* ← ajout */ 
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "date body"
+    "img  body";
+  align-items: start;
+  justify-items: center;
+  column-gap: 0.625rem;
+  row-gap: 0.5rem;
+  padding: 0.75rem;
+  text-align: left;
   border-radius: 14px;
   color: var(--color-blanc);
   box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
   overflow: hidden;
 }
-.planning-ev-card:hover {
-  transform: scale(1.03);
-}
 .planning-ev-date {
+  grid-area: date;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1038,36 +1086,84 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   opacity: 0.9;
 }
 .planning-ev-body {
-  flex: 1;
+  grid-area: body;
+  justify-self: stretch;
   min-width: 0;
+  overflow-wrap: break-word;
+}
+/* Catégorie écrite : étiquette blanche à texte ardoise, lisible quelle que soit
+   la couleur de la vignette (contraste 9:1, indépendant des couleurs de l'outil externe) */
+.planning-ev-categorie {
+  /* bloc ajusté au contenu (pas inline-block) : pas d'espace de ligne au-dessus,
+     le haut de l'étiquette est toujours aligné sur le haut de la date */
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-blanc);
+  color: var(--color-ardoise);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  hyphens: manual;
 }
 .planning-ev-titre {
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  margin-bottom: 4px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: auto;
+  margin-bottom: 0.375rem;
   color: var(--color-blanc);
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .planning-ev-desc {
-  font-size:0.75rem;
-  opacity: 0.85;
-  margin-bottom: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  margin-bottom: 0.375rem;
 }
 .planning-ev-time {
-  font-size:0.75rem;
-  font-weight: 600;
-  opacity: 0.9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 .planning-ev-img {
-  width: 60px;
-  height: 60px;
+  grid-area: img;
+  width: 3rem;
+  height: 3rem;
   object-fit: cover;
   border-radius: 10px;
   flex-shrink: 0;
+}
+
+/* Desktop : semaines alignées en rangées d'une colonne à l'autre (subgrid).
+   Le HTML reste par jour (ordre de lecture conservé) ; en mobile, colonnes empilées. */
+@media (min-width: 769px) {
+  .planning-cols {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 1px;
+    row-gap: 0;
+  }
+  .planning-cols--4 { grid-template-rows: auto repeat(4, auto); }
+  .planning-cols--5 { grid-template-rows: auto repeat(5, auto); }
+  .planning-cols--6 { grid-template-rows: auto repeat(6, auto); }
+  .planning-col-site {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+  .planning-col-body {
+    display: grid;
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 0;
+  }
+  /* Une semaine = une bande ; trait fin entre les semaines, aligné d'une colonne à l'autre */
+  .planning-week-row { padding: 0.75rem 1rem; }
+  .planning-week-row + .planning-week-row { border-top: 1px solid var(--border); }
 }
 
 .planning-loading {
@@ -1161,72 +1257,47 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   .semaine-liste > li { width: 100%; max-width: none; }
 
   .planning-cols { flex-direction: column; }
-  .planning-card-header { padding: 20px; flex-wrap: wrap; }
+  .planning-card-header { padding: 20px; }
   .planning-card-mois { font-size:1.5rem; }
 }
 
 /* ── Page actualités : en-tête de carte du planning ── */
 .planning-card-au {
-  align-self: flex-end; padding-bottom: 0.25rem;
-  font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,.75);
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  color: rgba(255,255,255,.75);
 }
 .planning-card-devise {
-  margin-left: auto; text-align: right; line-height: 1.4;
-  font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,.85);
+  margin-left: auto; text-align: right; line-height: 1.2;
+  font-family: var(--font-titres); font-weight: var(--graisse-titres, 700);
+  font-size: 1.375rem; color: var(--color-blanc);
+}
+@media (max-width: 768px) {
+  .planning-card-logo { height: 1.5rem; }
+  .planning-card-devise { flex-basis: 100%; margin-left: 0; text-align: left; font-size: 1.125rem; }
 }
 .planning-mensuel-section h1 { margin-bottom: 1rem; }
 
-/* ── Bandeau infos pratiques (footer planning) ──
-   Couleurs VOLONTAIREMENT fixes (hors thèmes) : ce sont celles de l'agenda,
-   produit par un outil externe. Ne pas les remplacer par les variables de la charte. */
-.infos-planning {
-  --agenda-turquoise: #00B4B4;
-  --agenda-violet:    #7C4DFF;
-  --agenda-marine:    #1a1a2e;
-  --agenda-orange:    #FF6D00;
-  --agenda-rose:      #E4405F;
-  display: grid; grid-template-columns: 1fr;
-  max-width: 1100px; margin: 0 auto 3rem; padding-block: 0; /* annule le padding global de section */
-  border-radius: 0.75rem; overflow: hidden;
-  background: #fff; color: #444;
-  border-top: 2px solid #eee;
-  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+/* ── Légende des catégories, sous l'en-tête de l'agenda ── */
+.planning-legende {
+  list-style: none; margin: 0; padding: 0.75rem 1.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+  background: var(--bg-alt); border-bottom: 1px solid var(--border);
+  text-align: left;
 }
-.infos-bloc { padding: 1.25rem 1.5rem; font-size: 0.875rem; line-height: 1.6; }
-.infos-bloc + .infos-bloc { border-top: 1px solid #eee; }
-.infos-bloc p { margin: 0 0 0.5rem; font-size: inherit; color: inherit; }
-.infos-bloc a { color: var(--agenda-marine); text-decoration: underline; }
-.infos-bloc--accent { background: var(--agenda-turquoise); color: #fff; }
-.infos-titre { font-size: 1.125rem; font-weight: 900; margin: 0 0 0.75rem; color: inherit; }
-.infos-horaires, .infos-reseaux-liste, .infos-pastilles { list-style: none; margin: 0; padding: 0; }
-.infos-reseaux { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
-.infos-bloc .infos-pseudo { margin: 0; font-weight: 800; color: var(--agenda-marine); }
-.infos-reseaux-liste { display: flex; gap: 0.25rem; }
-.infos-reseau {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 2.75rem; min-height: 2.75rem;
+/* Pastille de couleur (couleurs de l'agenda) + libellé dans la couleur du texte du thème */
+.pastille {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.875rem; font-weight: 700; line-height: 1.2; color: var(--heading);
 }
-.infos-bloc a.infos-reseau { text-decoration: none; }
-.infos-reseau--tiktok    { color: var(--agenda-marine); }
-.infos-reseau--twitter   { color: #1DA1F2; }
-.infos-reseau--facebook  { color: #1877F2; }
-.infos-reseau--instagram { color: var(--agenda-rose); }
-.infos-reseau--helloasso { color: var(--agenda-turquoise); }
-.infos-bloc .infos-tel { font-size: 1rem; font-weight: 800; color: var(--agenda-marine); }
-.infos-bloc .infos-tel a { text-decoration: none; }
-.infos-bloc a.infos-site { color: var(--agenda-turquoise); font-weight: 800; text-decoration: none; }
-.infos-bloc address { font-style: normal; color: #555; }
-.infos-pastilles { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.75rem; }
-.pastille { border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.75rem; font-weight: 700; color: #fff; }
-.pastille--1 { background: var(--agenda-turquoise); }
-.pastille--2 { background: var(--agenda-violet); }
-.pastille--3 { background: var(--agenda-marine); }
-.pastille--4 { background: var(--agenda-orange); }
-.pastille--5 { background: var(--agenda-rose); }
-@media (min-width: 48em) {
-  .infos-planning { grid-template-columns: 1fr 1.4fr 1fr; }
-  .infos-bloc + .infos-bloc { border-top: 0; border-left: 1px solid #eee; }
+.pastille-couleur {
+  flex-shrink: 0; width: 1rem; height: 1rem; border-radius: 50%;
+  border: 1px solid var(--heading); /* contour visible même si la couleur est proche du fond */
 }
+
+/* ── Bon à savoir (sous l'agenda) ── */
+.bon-a-savoir { padding: 0 var(--gouttiere) 3rem; background: var(--bg); }
+.bon-a-savoir .bloc-texte { max-width: 1100px; margin-inline: auto; }
+.bon-a-savoir .bloc-texte li { font-size: 1rem; }
 
 /* ---------- Pages de texte (mentions légales…) ---------- */
 .page-texte { padding-block:var(--espace-section); background:var(--bg); }

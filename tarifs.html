@@ -30,15 +30,19 @@
 
   <section class="tarifs">
     <div class="container tarifs-container">
-      <h1>Tarifs</h1>
+      <h1>Tarifs 2026</h1>
       <p>
         Retrouvez l'ensemble des tarifs des machines, prestations
         et adhésions du FabLab Lannion.
       </p>
-      <p>
-        Tarifs en vigueur, également consultables dans le
-        <a href="https://wiki.fablab-lannion.org/books/tarifs" target="_blank" rel="noopener noreferrer" class="lien-externe">tableau des tarifs sur le wiki du FabLab<span class="sr-only"> (nouvel onglet)</span></a>.
-      </p>
+      <nav class="tarifs-sommaire" aria-label="Sommaire des tarifs">
+        <ul>
+          <li><a href="#adhesion">Adhésion</a></li>
+          <li class="tarifs-famille--decoupe"><a href="#decoupe">Découpe</a></li>
+          <li class="tarifs-famille--textile"><a href="#textile">Textile</a></li>
+          <li class="tarifs-famille--3d"><a href="#creation-3d">3D</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
@@ -46,7 +50,7 @@
        ADHESION
   ========================================================== -->
 
-  <section class="tarifs-section">
+  <section class="tarifs-section section-fond--teinte-1" id="adhesion">
     <div class="container-page">
 
       <div class="section-title">
@@ -75,16 +79,10 @@
 
       </div>
 
-      <div class="tarif-note">
-        <ul>
-          <li>Première adhésion prise entre le 15 septembre et le 31 décembre : l'adhésion de l'année suivante est offerte.</li>
-        </ul>
-      </div>
+      <p class="adhesion-offre">Première adhésion entre le 15 septembre et le 31 décembre&nbsp;: <strong>l'année suivante est offerte</strong>.</p>
 
       <div class="adhesion-cta">
-        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer">
-          👉 S'inscrire / Adhérer via HelloAsso
-        </a>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="lien-externe">Adhérer au FabLab sur HelloAsso<span class="sr-only"> (nouvel onglet)</span></a>
       </div>
 
     </div>
@@ -94,7 +92,7 @@
        MACHINES DE DECOUPE
   ========================================================== -->
 
-  <section class="tarifs-section">
+  <section class="tarifs-section tarifs-famille--decoupe" id="decoupe">
     <div class="container-page">
 
       <div class="section-title">
@@ -119,7 +117,7 @@
       <table class="tarifs-table">
         <caption class="sr-only">Machines de découpe : matière première, prix adhérent et extérieur</caption>
         <thead>
-          <tr><th scope="col">Prestation</th><th scope="col" class="tarifs-table__adherent">Adhérent</th><th scope="col">Extérieur</th></tr>
+          <tr><th scope="col">Matière</th><th scope="col" class="tarifs-table__adherent">Adhérent</th><th scope="col">Extérieur</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">PMMA transparent 3&nbsp;mm (contact alimentaire)<span class="tarifs-table__detail">Le m²</span></th><td class="tarifs-table__adherent">30,00&nbsp;€</td><td>60,00&nbsp;€</td></tr>
@@ -143,7 +141,7 @@
        TEXTILE
   ========================================================== -->
 
-  <section class="tarifs-section">
+  <section class="tarifs-section section-fond--teinte-2 tarifs-famille--textile" id="textile">
     <div class="container-page">
 
       <div class="section-title">
@@ -174,7 +172,7 @@
       <table class="tarifs-table">
         <caption class="sr-only">Textiles et sérigraphie : matière première, prix adhérent et extérieur</caption>
         <thead>
-          <tr><th scope="col">Prestation</th><th scope="col" class="tarifs-table__adherent">Adhérent</th><th scope="col">Extérieur</th></tr>
+          <tr><th scope="col">Matière</th><th scope="col" class="tarifs-table__adherent">Adhérent</th><th scope="col">Extérieur</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Film stabilisateur pour brodeuse<span class="tarifs-table__detail">Les 10&nbsp;cm (30&nbsp;cm de large)</span></th><td class="tarifs-table__adherent">1,00&nbsp;€</td><td>2,00&nbsp;€</td></tr>
@@ -195,7 +193,7 @@
        3D
   ========================================================== -->
 
-  <section class="tarifs-section">
+  <section class="tarifs-section tarifs-famille--3d" id="creation-3d">
     <div class="container-page">
 
       <div class="section-title">
@@ -221,7 +219,7 @@
       <table class="tarifs-table">
         <caption class="sr-only">Création 3D : matière première, prix adhérent et extérieur</caption>
         <thead>
-          <tr><th scope="col">Prestation</th><th scope="col" class="tarifs-table__adherent">Adhérent</th><th scope="col">Extérieur</th></tr>
+          <tr><th scope="col">Matière</th><th scope="col" class="tarifs-table__adherent">Adhérent</th><th scope="col">Extérieur</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Filament PLA / PETG<span class="tarifs-table__detail">Le gramme</span></th><td class="tarifs-table__adherent">0,12&nbsp;€</td><td>0,24&nbsp;€</td></tr>
@@ -236,6 +234,22 @@
         </ul>
       </div>
 
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ET ENSUITE : VENIR AU FABLAB
+  ========================================================== -->
+
+  <section class="tarifs-section section-fond--accent tarifs-suite" aria-labelledby="titre-venir">
+    <div class="container-page">
+      <h2 id="titre-venir">Venir utiliser les machines</h2>
+      <p>Consultez les horaires d'ouverture de l'atelier, ou écrivez-nous pour une demande particulière.</p>
+      <div class="tarifs-actions">
+        <a href="index.html#infos" class="tarifs-bouton">Horaires et accès</a>
+        <a href="mailto:contact@fablab-lannion.org" class="tarifs-bouton tarifs-bouton--secondaire">Nous écrire<span class="sr-only"> à contact@fablab-lannion.org</span></a>
+      </div>
+      <p class="tarifs-source">Source : <a href="https://wiki.fablab-lannion.org/books/tarifs" target="_blank" rel="noopener noreferrer" class="lien-externe">tableau des tarifs sur le wiki du FabLab<span class="sr-only"> (nouvel onglet)</span></a>.</p>
     </div>
   </section>
 

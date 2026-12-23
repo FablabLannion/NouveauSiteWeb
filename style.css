@@ -59,6 +59,9 @@
   /* largeur commune de toutes les sections : bord gauche aligné partout */
   --largeur-contenu: min(90%, 100% - 2 * var(--gouttiere), var(--largeur-max));
   --hauteur-navbar: 5.3rem;
+  /* Espace entre la barre de navigation et le h1 : commun à toutes les pages
+     (évite que le titre « saute » quand on passe d'une page à l'autre) */
+  --marge-haut-page: 6.25rem;
 }
 
 /* ── 2a. Thème sombre (défaut) ── */
@@ -91,13 +94,7 @@
   --tarif-note-border: rgba(255,255,255,0.08);
   --tarif-note-color: var(--text-2);
   --adhesion-cta-bg: var(--color-violet-fonce); /* blanc dessus 7.48:1 */
-  --adhesion-cta-shadow: rgba(126,56,136,0.4);
-  --prix-color: linear-gradient(to right, var(--color-blanc), var(--color-bleu-clair));
-  --prix-fill: transparent;
   --focus-color: var(--color-vert);           /* 5.3:1 sur carte */
-  --hero-gradient: rgba(17,25,28,0.8), rgba(17,25,28,0.9);
-  --hero-tarifs: rgba(17,25,28,0.8), rgba(17,25,28,0.9);
-  --h1-gradient: linear-gradient(to right, var(--color-blanc), var(--color-bleu-clair));
   --blog-date-gradient: linear-gradient(to bottom, var(--color-blanc), var(--color-bleu-clair));
   --blog-date-fill: transparent;
   --blog-month-color: var(--text-2);
@@ -116,6 +113,10 @@
   --bg-section-accent:   var(--color-violet-900); /* blanc dessus 13:1 */
   --text-sur-accent:     var(--color-blanc);
   --focus-sur-accent:    var(--color-blanc);      /* 13:1 */
+  /* Repères de couleur par famille de machines (tarifs) : décoratifs, le titre nomme la famille */
+  --famille-decoupe: var(--color-violet-clair);
+  --famille-textile: var(--color-vert);
+  --famille-3d:      var(--color-bleu-clair);
 }
 
 /* ── 2b. Thème clair ──
@@ -148,13 +149,7 @@
   --tarif-note-border: var(--color-violet-200);
   --tarif-note-color: var(--color-violet-fonce); /* 6.6:1 */
   --adhesion-cta-bg: var(--color-violet-fonce);
-  --adhesion-cta-shadow: rgba(126,56,136,0.2);
-  --prix-color: var(--color-violet);
-  --prix-fill: var(--color-violet);
   --focus-color: var(--color-bleu);           /* 3.6:1 sur bg-alt */
-  --hero-gradient: rgba(255,255,255,0.85), rgba(255,255,255,0.75);
-  --hero-tarifs: rgba(255,255,255,0.85), rgba(255,255,255,0.9);
-  --h1-gradient: none;
   --blog-date-gradient: none;
   --blog-date-fill: var(--color-ardoise);
   --blog-month-color: var(--color-ardoise-600);
@@ -173,6 +168,10 @@
   --bg-section-accent:   var(--color-violet-fonce); /* blanc dessus 7.48:1 */
   --text-sur-accent:     var(--color-blanc);
   --focus-sur-accent:    var(--color-blanc);      /* 7.48:1 */
+  /* Repères de couleur par famille de machines (tarifs) : décoratifs, le titre nomme la famille */
+  --famille-decoupe: var(--color-violet);
+  --famille-textile: var(--color-vert);
+  --famille-3d:      var(--color-bleu);
 }
 
 /* ── Sans JS : pas de data-theme ET préférence système = clair ── */
@@ -205,13 +204,7 @@
     --tarif-note-border: var(--color-violet-200);
     --tarif-note-color: var(--color-violet-fonce);
     --adhesion-cta-bg: var(--color-violet-fonce);
-    --adhesion-cta-shadow: rgba(126,56,136,0.2);
-    --prix-color: var(--color-violet);
-    --prix-fill: var(--color-violet);
     --focus-color: var(--color-bleu);
-    --hero-gradient: rgba(255,255,255,0.85), rgba(255,255,255,0.75);
-    --hero-tarifs: rgba(255,255,255,0.85), rgba(255,255,255,0.9);
-    --h1-gradient: none;
     --blog-date-gradient: none;
     --blog-date-fill: var(--color-ardoise);
     --blog-month-color: var(--color-ardoise-600);
@@ -229,6 +222,10 @@
     --bg-section-accent:   var(--color-violet-fonce); /* blanc dessus 7.48:1 */
     --text-sur-accent:     var(--color-blanc);
     --focus-sur-accent:    var(--color-blanc);      /* 7.48:1 */
+    /* Repères de couleur par famille de machines (tarifs) : décoratifs, le titre nomme la famille */
+    --famille-decoupe: var(--color-violet);
+    --famille-textile: var(--color-vert);
+    --famille-3d:      var(--color-bleu);
   }
 }
 
@@ -309,7 +306,7 @@ p  { color:var(--text-3); font-size:1.125rem; font-weight:400; }
   height:85px; display:flex; align-items:center; justify-content:space-between;
 }
 
-.logo { display:flex; align-items:center; border-radius:6px; }
+.logo { display:flex; align-items:center; border-radius:6px; color:inherit; text-decoration:none; } /* pas le bleu/soulignement par défaut des liens */
 .logo:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; }
 /* Logo horizontal (texte inclus dans l'image) : une version par thème, l'autre masquée (donc non lue) */
 /* Le texte du logo est ~2 px sous le centre de l'image : on le remonte pour l'aligner sur les liens du menu */
@@ -356,33 +353,6 @@ button, .btn {
 }
 .btn { background:var(--heading); color:var(--bg); }
 .btn:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,.15); }
-
-/* =========================================================
-   PRÉSENTATION
-========================================================= */
-
-.présentation {
-  min-height:100vh; position:relative; overflow:hidden;
-  background: linear-gradient(var(--hero-gradient)), url("image/background.webp");
-  background-size:cover; background-position:center; background-repeat:no-repeat;
-  display:flex; align-items:center; justify-content:center; text-align:center;
-}
-.présentation-container {
-  width:var(--largeur-contenu); margin-inline:auto;
-  position:relative; z-index:2;
-  display:flex; flex-direction:column; justify-content:center; align-items:center;
-}
-.présentation-container > div:first-child {
-  display:flex; flex-direction:column; align-items:center;
-}
-.présentation h2 {
-  font-size:5.25rem; margin-bottom:25px;
-  background: var(--h1-gradient);
-  background-clip:text; -webkit-background-clip:text;
-  -webkit-text-fill-color: var(--blog-date-fill);
-  color: var(--heading);
-}
-.présentation p { max-width:800px; margin-bottom:20px; font-size:1.25rem; color:var(--text-2); }
 
 .buttons {
   display:flex; justify-content:center; align-items:center;
@@ -553,25 +523,42 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
    TARIFS
 ========================================================= */
 
+/* Bandeau sur fond uni, comme Actualités ; h1 à la même hauteur (--marge-haut-page).
+   La barre fixe est déjà compensée par body. */
 .tarifs {
-  min-height:45vh; display:flex; align-items:center; justify-content:center; text-align:center;
-  background: linear-gradient(var(--hero-tarifs)), url("image/background.webp");
-  background-size:cover; background-position:center;
+  display:flex; justify-content:center; text-align:center;
+  padding-block:var(--marge-haut-page) 2.5rem;
+  background:var(--bg);
 }
 .tarifs-container { flex-direction:column; }
-.tarifs h1 {
-  font-size:5.125rem; margin-bottom:16px;
-  background: var(--h1-gradient);
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color: var(--blog-date-fill);
-  color: var(--heading);
-}
-.tarifs p { max-width:700px; margin:auto; color:var(--text-3); }
+.tarifs h1 { margin-bottom:1rem; } /* taille et couleur communes (comme Actualités) */
+.tarifs p { max-width:43.75rem; margin:auto; color:var(--text-3); }
 .tarifs p + p { margin-top:1rem; }
 
-.container-page { width:90%; max-width:1300px; margin:auto; }
-.tarifs-section { padding:60px 0; background:var(--bg); }
-.tarifs-section:nth-child(even) { background:var(--bg-alt); }
+.container-page { width:90%; max-width:81.25rem; margin:auto; }
+.tarifs-section { padding:3.75rem 0; background:var(--bg); }
+/* =========================================================
+   FONDS DE SECTION RYTHMÉS (communs : accueil, tarifs…)
+   teinte-1 = bleu pâle, teinte-2 = vert pâle, accent = violet plein (texte blanc).
+   Ratios de contraste : variables --bg-section-* des blocs de thème.
+   Sélecteur « section.… » : passe devant les fonds propres aux sections.
+========================================================= */
+section.section-fond--teinte-1 { background:var(--bg-section-teinte-1); }
+section.section-fond--teinte-2 { background:var(--bg-section-teinte-2); }
+section.section-fond--accent   { background:var(--bg-section-accent); color:var(--text-sur-accent); }
+.section-fond--accent h2 { color:var(--text-sur-accent); }
+
+
+/* Titres de section alignés à gauche, comme les sous-titres et les tableaux,
+   et moins grands (écart h2/h3 réduit). .section-title est partagé avec
+   partenaires.html : surcharge limitée aux sections de tarifs. */
+.tarifs-section .section-title {
+  align-items:flex-start; text-align:left; max-width:none; margin:0 0 2rem;
+}
+.tarifs-section .section-title h2,
+.tarifs-section .section-title p { text-align:left; margin-inline:0; }
+.tarifs-section h2 { font-size:clamp(1.875rem, 5vw, 2.5rem); margin-bottom:0.5rem; }
+.tarifs-sous-titre { font-size:1.375rem; color:var(--text-2); }
 
 /* ── Tableaux de tarifs : vrais <table> (caption, th scope).
    Pas de display:block sur les éléments du tableau (perte de sémantique
@@ -582,12 +569,12 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   border-radius:1.25rem; overflow:hidden;
 }
 .tarifs-table th, .tarifs-table td {
-  padding:1rem 1.25rem; text-align:left; vertical-align:middle;
+  padding:0.75rem 0.375rem; text-align:left; vertical-align:middle;
   border-top:1px solid var(--border-2);
 }
 .tarifs-table thead th {
   border-top:none; padding-block:0.75rem;
-  font-size:0.8125rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+  font-size:0.75rem; font-weight:600;
   color:var(--text-muted); background:var(--bg-card-2);
 }
 .tarifs-table tbody th { font-size:1.0625rem; font-weight:600; color:var(--heading); line-height:1.4; }
@@ -597,16 +584,17 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 /* Colonnes de prix : alignées à droite, jamais coupées */
 .tarifs-table td, .tarifs-table thead th + th { text-align:right; white-space:nowrap; }
-/* Même largeur de colonnes de prix dans tous les tableaux (alignement vertical) */
-.tarifs-table thead th + th { width:9rem; }
-.tarifs-table td { font-size:1.125rem; font-weight:700; color:var(--text-2); }
+/* Mobile : colonnes de prix au plus juste, la place va à la prestation */
+.tarifs-table th:first-child { padding-left:0.875rem; }
+.tarifs-table td:last-child, .tarifs-table thead th:last-child { padding-right:0.875rem; }
+.tarifs-table td { width:1%; font-size:0.9375rem; font-weight:700; color:var(--text-2); }
 .tarifs-table .tarifs-table__adherent { color:var(--link); }
 .tarifs-table td.tarifs-table__demande {
   white-space:normal; font-size:0.9375rem; font-weight:500; color:var(--text-3);
 }
 
 .tarif-note {
-  margin-top:20px; padding:18px 24px; border-radius:14px;
+  margin-top:1.25rem; padding:1.125rem 1.5rem; border-radius:0.875rem;
   background:var(--tarif-note-bg); border:1px solid var(--tarif-note-border);
 }
 .tarif-note ul { padding-left:1.25rem; display:flex; flex-direction:column; gap:0.5rem; }
@@ -618,41 +606,103 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .section-title + .tarifs-sous-titre { margin-top:0; }
 
 /* Liens dans le contenu des tarifs (pas de couleur de lien globale) */
-.tarifs a, .adhesion-card a, .tarif-note a {
+.tarifs a, .adhesion-card a, .tarif-note a, .tarifs-source a {
   color:var(--link); text-decoration:underline; text-underline-offset:0.15em;
 }
 
-.adhesion-grid { margin-top:50px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+/* Mobile d'abord : une colonne, trois à partir de 56,25rem (900 px) */
+.adhesion-grid { display:grid; grid-template-columns:1fr; gap:1rem; }
+/* Cartes non cliquables : pas d'effet de survol (il laisserait croire à un lien) */
 .adhesion-card {
-  padding:40px 30px; text-align:center; border-radius:30px;
-  background:var(--bg-card); border:1px solid var(--border); transition:0.4s;
+  padding:1.5rem 1.25rem; text-align:center; border-radius:1.25rem;
+  background:var(--bg-card); border:1px solid var(--border);
 }
-.adhesion-card:hover {
-  transform:translateY(-10px);
-  border-color:var(--card-hover-border);
-  box-shadow:0 15px 50px var(--card-hover-shadow);
-}
-.adhesion-card h3 { color:var(--heading); }
-.adhesion-card p { color:var(--text-3); }
+.adhesion-card h3 { color:var(--heading); margin-bottom:0; }
+.adhesion-card p { color:var(--text-3); font-size:1rem; line-height:1.5; }
 
 .prix {
-  font-size:4rem; font-weight:800; margin:20px 0;
-  background: var(--prix-color);
-  background-clip:text; -webkit-background-clip:text;
-  -webkit-text-fill-color: var(--prix-fill);
-  color: var(--link);
+  font-family:var(--font-titres); font-weight:var(--graisse-titres, 700);
+  font-size:3rem; line-height:1.1; margin:0.5rem 0 0.75rem; color:var(--link);
 }
 
 /* Prix remplacé par un texte (« Nous contacter ») */
-.prix--texte { font-size:2rem; line-height:1.2; margin:2.25rem 0; }
+.prix--texte { font-size:1.75rem; line-height:1.2; margin:1rem 0 1.25rem; }
 
-.adhesion-cta { margin-top:50px; display:flex; justify-content:center; }
-.adhesion-cta a {
-  display:inline-block; padding:16px 32px; border-radius:999px;
-  background: var(--adhesion-cta-bg); color:var(--color-blanc); text-decoration:none;
-  font-weight:600; box-shadow:0 4px 20px var(--adhesion-cta-shadow); transition:0.3s;
+/* Offre « première adhésion » : argument mis en avant juste avant le bouton */
+.adhesion-offre {
+  margin-top:1.25rem; padding:1rem 1.25rem; border-radius:0.875rem;
+  background:var(--tarif-note-bg); border:1px solid var(--tarif-note-border);
+  border-left:0.375rem solid var(--link);
+  color:var(--heading); font-size:1.0625rem; line-height:1.5;
 }
-.adhesion-cta a:hover { transform:translateY(-3px); }
+.adhesion-offre strong { color:var(--link); }
+
+.adhesion-cta { margin-top:1.75rem; display:flex; justify-content:center; }
+/* Même gabarit que les boutons de l'accueil : texte centré, sans ombre permanente,
+   hauteur ≥ 44 px */
+.adhesion-cta a, .tarifs-bouton {
+  display:inline-block; min-height:2.75rem; padding:0.75rem 1.5rem; border-radius:999px;
+  background: var(--adhesion-cta-bg); color:var(--color-blanc); text-decoration:none;
+  font-size:1rem; font-weight:600; line-height:1.3; text-align:center;
+}
+.tarifs-bouton--secondaire {
+  background:transparent; color:var(--link); box-shadow:inset 0 0 0 2px currentColor;
+}
+/* Mouvement au survol seulement si l'utilisateur n'a pas demandé de réduire les animations */
+@media (prefers-reduced-motion: no-preference) {
+  .adhesion-cta a, .tarifs-bouton { transition:transform 0.3s; }
+  .adhesion-cta a:hover, .tarifs-bouton:hover { transform:translateY(-0.1875rem); }
+}
+
+/* Sommaire du bandeau : accès direct à chaque section (cibles ≥ 44 px) */
+.tarifs-sommaire { margin-top:1.5rem; }
+.tarifs-sommaire ul {
+  list-style:none; padding:0; margin:0;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;
+}
+.tarifs-sommaire a {
+  display:inline-flex; align-items:center; min-height:2.75rem; padding:0.5rem 1.25rem;
+  border-radius:999px; border:2px solid currentColor; background:var(--bg-card);
+  color:var(--link); font-weight:600; text-decoration:none;
+}
+.tarifs-sommaire a:hover { text-decoration:underline; text-underline-offset:0.15em; }
+
+/* Repère de couleur par famille de machines : liseré en haut des tableaux
+   et pastille dans le sommaire (décoratif : le titre nomme déjà la famille) */
+.tarifs-famille--decoupe { --famille: var(--famille-decoupe); }
+.tarifs-famille--textile { --famille: var(--famille-textile); }
+.tarifs-famille--3d      { --famille: var(--famille-3d); }
+.tarifs-section .tarifs-table { border-top:0.375rem solid var(--famille, var(--border)); }
+.tarifs-sommaire li[class] a::before {
+  content:""; width:0.625rem; height:0.625rem; border-radius:50%;
+  margin-right:0.5rem; background:var(--famille);
+}
+
+/* Bloc final « Venir utiliser les machines » */
+.tarifs-suite { text-align:center; }
+.tarifs-suite h2 { margin-bottom:1rem; }
+.tarifs-suite p { max-width:43.75rem; margin-inline:auto; }
+/* Bloc final sur fond violet : texte, liens et boutons inversés */
+.section-fond--accent.tarifs-suite p,
+.section-fond--accent .tarifs-source a { color:var(--text-sur-accent); }
+.section-fond--accent .tarifs-bouton { background:var(--color-blanc); color:var(--bg-section-accent); }
+.section-fond--accent .tarifs-bouton--secondaire { background:transparent; color:var(--text-sur-accent); }
+.section-fond--accent a:focus-visible { outline-color:var(--focus-sur-accent); }
+.tarifs-actions {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-block:1.75rem 2.5rem;
+}
+.tarifs-source { font-size:0.9375rem; }
+
+@media (min-width:36.25rem) {
+  .tarifs-table th, .tarifs-table td { padding:1rem 1.25rem; }
+  .tarifs-table thead th { font-size:0.8125rem; letter-spacing:0.04em; text-transform:uppercase; }
+  /* Même largeur de colonnes de prix dans tous les tableaux (alignement vertical) */
+  .tarifs-table thead th + th { width:9rem; }
+  .tarifs-table td { font-size:1.125rem; }
+}
+@media (min-width:56.25rem) {
+  .adhesion-grid { grid-template-columns:repeat(3,1fr); }
+}
 
 /* =========================================================
    FOOTER
@@ -747,7 +797,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 ========================================================= */
 
 .pill-switch {
-  background:none; border:none; padding:0; cursor:pointer;
+  background:none; border:none; padding:0; cursor:pointer; color:inherit; /* pas le noir par défaut des boutons */
   display:flex; align-items:center;
 }
 #desktop-theme-toggle { display:flex; }
@@ -908,7 +958,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
    PLANNING — SECTION "PLANNING DU MOIS"
 ========================================================= */
 .planning-mensuel-section {
-  padding: 100px 0;
+  padding: var(--marge-haut-page) 0 6.25rem;
   background: var(--bg);
   text-align: center;
 }
@@ -1192,7 +1242,6 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   h1 { font-size:3.625rem; }
   h2 { font-size:2.5rem; }
   .cards, .portfolio-grid { grid-template-columns:repeat(2,1fr); }
-  .présentation-container { flex-direction:column; text-align:center; }
   .text p { margin:auto; }
 }
 
@@ -1222,10 +1271,6 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   .nav-links.open .nav-theme-row { display:flex; }
 }
 
-@media(max-width:900px) {
-  .adhesion-grid { grid-template-columns:1fr; }
-}
-
 @keyframes menuSlide {
   from { opacity:0; transform:translateY(-8px); }
   to   { opacity:1; transform:translateY(0); }
@@ -1234,11 +1279,9 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 @media(max-width:700px) {
   h1 { font-size:2.625rem; }
   h2 { font-size:2.125rem; }
-  .présentation h2 { font-size:3.5rem; }
   .cards, .portfolio-grid { grid-template-columns:1fr; }
   .blog-post { flex-direction:column; text-align:center; }
   .horaires { width:100%; }
-  .tarifs h1 { font-size:3.25rem; }
 }
 
 @media(max-width:600px) {
@@ -1254,12 +1297,6 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   .service-card p { grid-column:1 / -1; padding:0; margin-top:0.75rem; }
 }
 
-@media(max-width:580px) {
-  .tarifs-table th, .tarifs-table td { padding:0.75rem 0.625rem; }
-  .tarifs-table td { font-size:1rem; }
-  .tarifs-table thead th { font-size:0.75rem; letter-spacing:0.02em; }
-  .tarifs-table thead th + th { width:auto; }
-}
 
 @media (max-width: 768px) {
   .semaine-section-block h2,

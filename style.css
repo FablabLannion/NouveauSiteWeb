@@ -58,6 +58,8 @@
   --largeur-max: 81.25rem;
   /* largeur commune de toutes les sections : bord gauche aligné partout */
   --largeur-contenu: min(90%, 100% - 2 * var(--gouttiere), var(--largeur-max));
+  /* largeur max du texte courant (≈ 75-80 caractères par ligne, WCAG 1.4.8) */
+  --largeur-lecture: 45rem;
   --hauteur-navbar: 5.3rem;
   /* Espace entre la barre de navigation et le h1 : commun à toutes les pages
      (évite que le titre « saute » quand on passe d'une page à l'autre) */
@@ -414,7 +416,7 @@ button, .btn {
 .machines-section { position:relative; background:var(--bg); }
 .section-title {
   text-align:center; display:flex; flex-direction:column;
-  align-items:center; max-width:700px; margin:0 auto 70px auto;
+  align-items:center; max-width:var(--largeur-lecture); margin:0 auto 70px auto;
 }
 .section-title h2 { margin-bottom:15px; }
 .section-title h2, .section-title p { text-align:center; margin-left:auto; margin-right:auto; }
@@ -455,7 +457,7 @@ button, .btn {
 ========================================================= */
 
 .portfolio-section { background:var(--portfolio-bg); display:flex; justify-content:center; }
-.portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; margin:auto; }
+.portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
 
 .portfolio-card {
   background:var(--bg-card); border-radius:28px; overflow:hidden;
@@ -532,10 +534,9 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 .tarifs-container { flex-direction:column; }
 .tarifs h1 { margin-bottom:1rem; } /* taille et couleur communes (comme Actualités) */
-.tarifs p { max-width:43.75rem; margin:auto; color:var(--text-3); }
+.tarifs p { max-width:var(--largeur-lecture); margin:auto; color:var(--text-3); }
 .tarifs p + p { margin-top:1rem; }
 
-.container-page { width:90%; max-width:81.25rem; margin:auto; }
 .tarifs-section { padding:3.75rem 0; background:var(--bg); }
 /* =========================================================
    FONDS DE SECTION RYTHMÉS (communs : accueil, tarifs…)
@@ -681,7 +682,7 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 /* Bloc final « Venir utiliser les machines » */
 .tarifs-suite { text-align:center; }
 .tarifs-suite h2 { margin-bottom:1rem; }
-.tarifs-suite p { max-width:43.75rem; margin-inline:auto; }
+.tarifs-suite p { max-width:var(--largeur-lecture); margin-inline:auto; }
 /* Bloc final sur fond violet : texte, liens et boutons inversés */
 .section-fond--accent.tarifs-suite p,
 .section-fond--accent .tarifs-source a { color:var(--text-sur-accent); }
@@ -1008,7 +1009,6 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 
 /* Carte principale du planning */
 .planning-card-site {
-  max-width: 1100px;
   margin: 0 auto;
   border-radius: 24px;
   overflow: hidden;
@@ -1344,13 +1344,13 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 
 /* ── Bon à savoir (sous l'agenda) ── */
 .bon-a-savoir { padding: 0 var(--gouttiere) 3rem; background: var(--bg); }
-.bon-a-savoir .bloc-texte { max-width: 1100px; margin-inline: auto; }
+.bon-a-savoir .bloc-texte { max-width: var(--largeur-lecture); margin-inline: auto; }
 .bon-a-savoir .bloc-texte li { font-size: 1rem; }
 
 /* ---------- Pages de texte (mentions légales…) ---------- */
 .page-texte { padding-block:var(--espace-section); background:var(--bg); }
 .page-texte__inner {
-  width:min(100% - 2 * var(--gouttiere), 60rem); margin-inline:auto;
+  width:min(100% - 2 * var(--gouttiere), var(--largeur-lecture)); margin-inline:auto;
   display:grid; gap:clamp(1.5rem, 4vw, 2.5rem);
 }
 .page-texte h1 { font-size:clamp(2rem, 6vw, 3.25rem); line-height:1.1; margin:0; text-wrap:balance; }

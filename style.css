@@ -363,7 +363,7 @@ button, .btn {
 
 .présentation {
   min-height:100vh; position:relative; overflow:hidden;
-  background: linear-gradient(var(--hero-gradient)), url("image/background.png");
+  background: linear-gradient(var(--hero-gradient)), url("image/background.webp");
   background-size:cover; background-position:center; background-repeat:no-repeat;
   display:flex; align-items:center; justify-content:center; text-align:center;
 }
@@ -555,7 +555,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 
 .tarifs {
   min-height:45vh; display:flex; align-items:center; justify-content:center; text-align:center;
-  background: linear-gradient(var(--hero-tarifs)), url("image/background.jpg");
+  background: linear-gradient(var(--hero-tarifs)), url("image/background.webp");
   background-size:cover; background-position:center;
 }
 .tarifs-container { flex-direction:column; }

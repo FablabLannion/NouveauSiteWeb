@@ -701,6 +701,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .lien-reseau--x          { --icone-reseau:url("image/reseaux/x.svg"); }
 .footer-bloc a { color:var(--link); text-decoration:underline; text-underline-offset:0.15em; }
 .footer-bloc a:hover { text-decoration-thickness:2px; }
+.footer a[aria-current="page"] { color:var(--heading); font-weight:700; text-decoration-thickness:2px; }
 
 /* Bloc accent : blanc sur bleu foncé (5.85:1), dans les deux thèmes.
    Bleu plutôt que violet : la section « services » juste au-dessus est déjà violette. */

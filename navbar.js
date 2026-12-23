@@ -20,6 +20,13 @@ class NavBar extends HTMLElement {
             <img src="image/logo/logo-texte-sombre.webp" alt="FabLab Lannion – accueil" class="logo-img logo-img--sombre" width="831" height="128">
           </a>
 
+          <!-- Bouton placé juste avant le menu : en mobile, Tab entre dans le menu ouvert -->
+          <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
           <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
             <a href="actualites.html">Actualités</a>
@@ -46,12 +53,6 @@ class NavBar extends HTMLElement {
                   <span class="pill-icon"></span>
                 </span>
               </span>
-            </button>
-
-            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-              <span></span>
-              <span></span>
-              <span></span>
             </button>
           </div>
         </div>

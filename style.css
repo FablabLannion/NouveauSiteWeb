@@ -573,43 +573,37 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 .tarifs-section { padding:60px 0; background:var(--bg); }
 .tarifs-section:nth-child(even) { background:var(--bg-alt); }
 
-/* ── Design A : cartes de tarifs ── */
-.service-cards { margin-top:40px; display:flex; flex-direction:column; gap:14px; }
-
-.service-row {
+/* ── Tableaux de tarifs : vrais <table> (caption, th scope).
+   Pas de display:block sur les éléments du tableau (perte de sémantique
+   dans certains navigateurs) : 3 colonnes qui tiennent jusqu'à 320 px. ── */
+.tarifs-table {
+  width:100%; border-collapse:separate; border-spacing:0;
   background:var(--bg-card); border:1px solid var(--border);
-  border-radius:20px; padding:22px 28px;
-  display:flex; align-items:center; justify-content:space-between; gap:20px;
-  transition:0.3s;
+  border-radius:1.25rem; overflow:hidden;
 }
-.service-row:hover {
-  border-color:var(--card-hover-border);
-  box-shadow:0 8px 30px var(--card-hover-shadow);
-  transform:translateY(-3px);
+.tarifs-table th, .tarifs-table td {
+  padding:1rem 1.25rem; text-align:left; vertical-align:middle;
+  border-top:1px solid var(--border-2);
 }
-
-.service-name { font-size:1.125rem; font-weight:600; color:var(--heading); }
-.service-detail { font-size:0.875rem; color:var(--text-3); margin-top:4px; }
-
-.service-prices { display:flex; gap:12px; flex-shrink:0; }
-
-.price-pill {
-  display:flex; flex-direction:column; align-items:center;
-  padding:10px 20px; border-radius:14px; min-width:90px;
+.tarifs-table thead th {
+  border-top:none; padding-block:0.75rem;
+  font-size:0.8125rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+  color:var(--text-muted); background:var(--bg-card-2);
 }
-.price-pill.member {
-  background:var(--bg-card-2);
-  border:1px solid var(--border);
+.tarifs-table tbody th { font-size:1.0625rem; font-weight:600; color:var(--heading); line-height:1.4; }
+.tarifs-table__detail {
+  display:block; margin-top:0.25rem;
+  font-size:0.875rem; font-weight:400; color:var(--text-3);
 }
-.price-pill.extern {
-  background:transparent;
-  border:1px solid var(--border-2);
+/* Colonnes de prix : alignées à droite, jamais coupées */
+.tarifs-table td, .tarifs-table thead th + th { text-align:right; white-space:nowrap; }
+/* Même largeur de colonnes de prix dans tous les tableaux (alignement vertical) */
+.tarifs-table thead th + th { width:9rem; }
+.tarifs-table td { font-size:1.125rem; font-weight:700; color:var(--text-2); }
+.tarifs-table .tarifs-table__adherent { color:var(--link); }
+.tarifs-table td.tarifs-table__demande {
+  white-space:normal; font-size:0.9375rem; font-weight:500; color:var(--text-3);
 }
-.price-label { font-size:0.6875rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
-.price-pill.member .price-label { color:var(--link); }
-.price-val { font-size:1.25rem; font-weight:700; color:var(--heading); }
-.price-pill.member .price-val { color:var(--link); }
-.price-pill.extern .price-val { color:var(--text-2); }
 
 .tarif-note {
   margin-top:20px; padding:18px 24px; border-radius:14px;
@@ -620,7 +614,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 
 /* Sous-blocs « Utilisation des machines » / « Matière première » */
 .tarifs-sous-titre { margin-top:3rem; }
-.tarifs-sous-titre + .service-cards { margin-top:1rem; }
+.tarifs-sous-titre + .tarifs-table { margin-top:1rem; }
 .section-title + .tarifs-sous-titre { margin-top:0; }
 
 /* Liens dans le contenu des tarifs (pas de couleur de lien globale) */
@@ -1261,9 +1255,10 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 
 @media(max-width:580px) {
-  .service-row { flex-direction:column; align-items:flex-start; gap:16px; }
-  .service-prices { width:100%; justify-content:stretch; }
-  .price-pill { flex:1; }
+  .tarifs-table th, .tarifs-table td { padding:0.75rem 0.625rem; }
+  .tarifs-table td { font-size:1rem; }
+  .tarifs-table thead th { font-size:0.75rem; letter-spacing:0.02em; }
+  .tarifs-table thead th + th { width:auto; }
 }
 
 @media (max-width: 768px) {

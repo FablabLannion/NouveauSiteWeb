@@ -55,6 +55,14 @@
 .btn-secondaire { background:transparent; color:inherit; box-shadow:inset 0 0 0 2px currentColor; }
 .btn-secondaire:hover { box-shadow:inset 0 0 0 2px currentColor, 0 10px 30px rgba(0,0,0,.15); }
 .hero-actions .btn:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+/* Mobile : bouton principal sur toute la largeur, Adhérer et Faire un don côte à côte (évite « Faire un don » seul sur sa ligne) */
+@media (max-width:37.5rem) {
+  .hero-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .hero-actions .btn { padding-inline:1rem; }
+  .hero-actions .btn-principal { grid-column:1 / -1; }
+  /* Pastilles en 2 × 2 (évite « Réparation et réemploi » seule sous les trois autres) */
+  .hero-mots { display:grid; grid-template-columns:repeat(2, auto); justify-content:start; justify-items:start; }
+}
 
 /* ---------- Infos pratiques (commun) ---------- */
 .infos { padding-block:var(--espace-section); background:var(--bg); }

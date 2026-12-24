@@ -1,24 +1,9 @@
 /* =========================================================
-   ESSAI — Bandeau d'accueil, variantes A et B
-   Fichier temporaire : à supprimer (ou à fusionner dans style.css)
-   une fois la variante choisie. Chargé après style.css.
+   Bandeau d'accueil (grande photo tirée au hasard) et sections de l'accueil
+   Chargé après style.css.
 ========================================================= */
 
-/* ---------- Barre d'essai (hors maquette) ---------- */
-.essai-barre {
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.5rem 1rem;
-  padding:0.6rem var(--gouttiere);
-  background:var(--color-ardoise-100); color:var(--color-ardoise);
-  font-size:0.9rem; border-bottom:1px solid var(--color-ardoise-300);
-}
-.essai-barre a { color:var(--color-violet-fonce); font-weight:600; }
-.essai-barre a[aria-current="page"] { color:var(--color-ardoise); text-decoration:none; }
-.essai-barre button {
-  padding:0.35rem 0.9rem; font-size:0.9rem; font-weight:600;
-  background:var(--color-ardoise); color:var(--color-blanc); border-radius:999px;
-}
-
-/* ---------- Éléments communs aux deux variantes ---------- */
+/* ---------- Éléments communs du bandeau ---------- */
 .hero-surtitre {
   font-family:var(--font-titres); font-weight:var(--graisse-titres, 700); font-size:1rem;
   letter-spacing:0.04em; text-transform:uppercase; margin-bottom:0.75rem;
@@ -91,52 +76,7 @@
 .infos-acces p { margin-top:0.75rem; }
 
 /* =========================================================
-   VARIANTE A — texte + mosaïque de photos
-========================================================= */
-.hero-a {
-  background:var(--bg-alt);
-  padding-block:clamp(2rem, 6vw, 4.5rem);
-}
-.hero-a__inner {
-  width:var(--largeur-contenu); margin-inline:auto;
-  display:grid; gap:clamp(2rem, 5vw, 3.5rem); align-items:center;
-}
-.hero-a .hero-surtitre { color:var(--link); }
-.hero-a .hero-accroche { color:var(--text-2); }
-.hero-a .hero-mots { color:var(--text-2); }
-
-.hero-a__photos { margin:0; }
-.mosaique {
-  list-style:none; margin:0; padding:0;
-  display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:clamp(5.5rem, 17vw, 9.5rem);
-  gap:clamp(0.4rem, 1vw, 0.75rem);
-}
-.mosaique li { position:relative; border-radius:1rem; overflow:hidden; background:var(--bg-card); }
-.mosaique img { width:100%; height:100%; object-fit:cover; display:block; }
-.mosaique .tuile-grande { grid-column:span 2; grid-row:span 2; }
-/* Liseré de couleur de la charte sous chaque tuile */
-.mosaique li::after {
-  content:""; position:absolute; inset:auto 0 0 0; height:0.35rem;
-}
-.mosaique li:nth-child(4n+1)::after { background:var(--color-violet); }
-.mosaique li:nth-child(4n+2)::after { background:var(--color-bleu); }
-.mosaique li:nth-child(4n+3)::after { background:var(--color-vert); }
-.mosaique li:nth-child(4n+4)::after { background:var(--color-ardoise-400); }
-
-/* Mobile : bandeau compact de 3 photos au-dessus du texte (ordre visuel seulement,
-   les images ne sont pas focusables) ; les 3 autres tuiles sont masquées */
-@media (max-width:59.99rem) {
-  .hero-a { padding-block-start:var(--gouttiere); }
-  .hero-a__photos { order:-1; }
-  .mosaique { grid-auto-rows:clamp(5rem, 18vw, 8rem); }
-  .mosaique li:nth-child(n+4) { display:none; }
-}
-@media (min-width:60rem) {
-  .hero-a__inner { grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr); }
-}
-
-/* =========================================================
-   VARIANTE B — une grande photo, tirée au hasard
+   BANDEAU — une grande photo, tirée au hasard
 ========================================================= */
 .hero-b {
   position:relative; isolation:isolate; overflow:hidden;
@@ -163,7 +103,7 @@
   padding-block:13rem 4.5rem; /* ≥ 56rem seulement : sur mobile la photo est au-dessus, voir plus bas */
 }
 .hero-b__texte { max-width:38rem; }
-/* Titre un peu plus petit que la variante A : « apprendre, ensemble » doit tenir sur une ligne dans la colonne de texte */
+/* Titre réduit : « apprendre, ensemble » doit tenir sur une ligne dans la colonne de texte */
 .hero-b .hero-titre { color:var(--color-blanc); font-size:clamp(2rem, 5.5vw, 3rem); }
 .hero-b .hero-surtitre { color:var(--color-vert-clair); }
 .hero-b .hero-accroche,
@@ -179,7 +119,7 @@
 .hero-b__credit a { color:var(--color-bleu-clair); }
 
 /* Mobile : photo entière (3:2, sans recadrage ni voile) au-dessus, texte dessous.
-   Le texte n'est plus sur la photo : fond et couleurs suivent le thème choisi (comme la variante A).
+   Le texte n'est plus sur la photo : fond et couleurs suivent le thème choisi.
    Le crédit se cale en bas à droite de la photo (hauteur de la photo = 2/3 de la largeur du hero). */
 @media (max-width:55.99rem) {
   /* padding-block:0 : la règle générale « section { padding-block } » de style.css laissait une bande sombre au-dessus de la photo */
@@ -213,7 +153,7 @@
 }
 
 /* =========================================================
-   RYTHME DES FONDS DE SECTION (variantes A et B)
+   RYTHME DES FONDS DE SECTION
    hero → infos (neutre) → ateliers (teinte 1) → semaine (teinte 2)
    → services (accent) → footer (neutre).
    Classes section-fond--* et variables : style.css (communes à toutes les pages).

@@ -52,8 +52,8 @@ Ordre actuel de `index.html` : hero → « Ce que vous pouvez faire au FabLab »
 ## Horaires : informations recopiées à plusieurs endroits
 - Le site est statique, sans build ni `fetch` (voir « Footer ») : une même information peut être écrite dans plusieurs pages.
 - Chaque copie est précédée d'un commentaire repère `<!-- HORAIRES-… : à modifier aussi dans … -->`. Avant de changer un horaire : `grep -rn "HORAIRES-" --include="*.html" .`, puis modifier **toutes** les copies listées.
-  - `HORAIRES-ATELIER-LIBRE` : horaires de l'atelier libre, dans `index.html` (section `#infos`, source de référence) et `essai-accueil-a.html`.
-  - `HORAIRES-CLUB-3D` : `index.html`, `essai-accueil-a.html`, `club-3d.html` (2 fois).
+  - `HORAIRES-ATELIER-LIBRE` : horaires de l'atelier libre, dans `index.html` (section `#infos`, source de référence) et `contacts.html`.
+  - `HORAIRES-CLUB-3D` : `index.html`, `club-3d.html` (2 fois).
 - `actualites.html` n'affiche pas les horaires : son bandeau renvoie vers `index.html#infos`. Ne pas y recopier les horaires.
 - Pourquoi : les copies avaient déjà divergé (format différent, mention « en autonomie » manquante). Moins de copies = moins d'erreurs.
 

@@ -1,6 +1,5 @@
 /* =========================================================
-   ESSAI — Variante B : photo de fond tirée au hasard à chaque chargement
-   Fichier temporaire, à supprimer ou à renommer après choix.
+   Bandeau d'accueil : photo de fond tirée au hasard à chaque chargement
    Photos du FabLab Lannion (originaux fournis par l'animateur), recadrées en 3:2 ;
    chaque photo existe en -960 et -1920 (image/accueil/).
 ========================================================= */
@@ -44,11 +43,4 @@
   var i;
   do { i = Math.floor(Math.random() * FONDS.length); } while (FONDS.length > 1 && i === precedent);
   afficher(i);
-
-  // Bouton de la barre d'essai : passer à la photo suivante
-  var bouton = document.getElementById('essai-autre-photo');
-  if (bouton) {
-    bouton.hidden = false;
-    bouton.addEventListener('click', function () { i = (i + 1) % FONDS.length; afficher(i); });
-  }
 })();

@@ -78,77 +78,77 @@
 /* =========================================================
    BANDEAU — une grande photo, tirée au hasard
 ========================================================= */
-.hero-b {
+.hero {
   position:relative; isolation:isolate; overflow:hidden;
   min-height:clamp(32rem, 82vh, 48rem);
   display:flex; align-items:flex-end;
   background:var(--color-ardoise-950); /* fond si l'image tarde */
   color:var(--color-blanc);
 }
-.hero-b__fond {
+.hero__fond {
   position:absolute; inset:0; z-index:-2;
   width:100%; height:100%; object-fit:cover; object-position:50% 50%;
 }
-.hero-b__fond.cadre-gauche { object-position:25% 50%; }
-.hero-b__fond.cadre-droite { object-position:75% 50%; }
-.hero-b__fond.cadre-haut   { object-position:50% 25%; }
+.hero__fond.cadre-gauche { object-position:25% 50%; }
+.hero__fond.cadre-droite { object-position:75% 50%; }
+.hero__fond.cadre-haut   { object-position:50% 25%; }
 /* Voile : sombre derrière le texte uniquement (≥ 0.7 d'opacité sous le texte → contraste du blanc ≥ 6:1) */
-.hero-b::before {
+.hero::before {
   content:""; position:absolute; inset:0; z-index:-1;
   /* (Mobile : voile supprimé, voir plus bas) */
   background:linear-gradient(to top, rgba(17,25,28,.94) 0%, rgba(17,25,28,.86) calc(100% - 14rem), rgba(17,25,28,.1) 100%);
 }
-.hero-b__inner {
+.hero__inner {
   width:var(--largeur-contenu); margin-inline:auto;
   padding-block:13rem 4.5rem; /* ≥ 56rem seulement : sur mobile la photo est au-dessus, voir plus bas */
 }
-.hero-b__texte { max-width:38rem; }
+.hero__texte { max-width:38rem; }
 /* Titre réduit : « apprendre, ensemble » doit tenir sur une ligne dans la colonne de texte */
-.hero-b .hero-titre { color:var(--color-blanc); font-size:clamp(2rem, 5.5vw, 3rem); }
-.hero-b .hero-surtitre { color:var(--color-vert-clair); }
-.hero-b .hero-accroche,
-.hero-b .hero-mots { color:var(--color-ardoise-100); }
-.hero-b .btn-secondaire { color:var(--color-blanc); }
+.hero .hero-titre { color:var(--color-blanc); font-size:clamp(2rem, 5.5vw, 3rem); }
+.hero .hero-surtitre { color:var(--color-vert-clair); }
+.hero .hero-accroche,
+.hero .hero-mots { color:var(--color-ardoise-100); }
+.hero .btn-secondaire { color:var(--color-blanc); }
 
-.hero-b__credit {
+.hero__credit {
   position:absolute; right:0; bottom:0; margin:0; max-width:min(100%, 32rem);
   padding:0.3rem 0.75rem; border-top-left-radius:0.5rem;
   background:rgba(17,25,28,.8); color:var(--color-ardoise-100);
   font-size:0.75rem; line-height:1.4;
 }
-.hero-b__credit a { color:var(--color-bleu-clair); }
+.hero__credit a { color:var(--color-bleu-clair); }
 
 /* Mobile : photo entière (3:2, sans recadrage ni voile) au-dessus, texte dessous.
    Le texte n'est plus sur la photo : fond et couleurs suivent le thème choisi.
    Le crédit se cale en bas à droite de la photo (hauteur de la photo = 2/3 de la largeur du hero). */
 @media (max-width:55.99rem) {
   /* padding-block:0 : la règle générale « section { padding-block } » de style.css laissait une bande sombre au-dessus de la photo */
-  .hero-b { container-type:inline-size; flex-direction:column; align-items:stretch; min-height:0; padding-block:0; }
-  .hero-b::before { display:none; }
-  .hero-b__fond {
+  .hero { container-type:inline-size; flex-direction:column; align-items:stretch; min-height:0; padding-block:0; }
+  .hero::before { display:none; }
+  .hero__fond {
     position:static; order:-1; flex:none; z-index:auto;
     height:auto; aspect-ratio:3 / 2;
   }
-  .hero-b { background:var(--bg-alt); color:var(--text); }
-  .hero-b .hero-titre { color:var(--heading); }
-  .hero-b .hero-surtitre { color:var(--link); }
-  .hero-b .hero-accroche,
-  .hero-b .hero-mots { color:var(--text-2); }
-  .hero-b .btn-secondaire { color:inherit; }
-  .hero-b__inner { padding-block:1.75rem 3rem; }
-  .hero-b__credit { top:calc(100cqw * 2 / 3); bottom:auto; transform:translateY(-100%); }
+  .hero { background:var(--bg-alt); color:var(--text); }
+  .hero .hero-titre { color:var(--heading); }
+  .hero .hero-surtitre { color:var(--link); }
+  .hero .hero-accroche,
+  .hero .hero-mots { color:var(--text-2); }
+  .hero .btn-secondaire { color:inherit; }
+  .hero__inner { padding-block:1.75rem 3rem; }
+  .hero__credit { top:calc(100cqw * 2 / 3); bottom:auto; transform:translateY(-100%); }
 }
 
 @media (min-width:56rem) {
-  .hero-b { align-items:center; }
-  .hero-b::before {
+  .hero { align-items:center; }
+  .hero::before {
     background:linear-gradient(to right, rgba(17,25,28,.92) 0%, rgba(17,25,28,.82) 40%, rgba(17,25,28,.25) 70%, rgba(17,25,28,0) 100%);
   }
-  .hero-b__inner { padding-block:4rem; }
+  .hero__inner { padding-block:4rem; }
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .hero-b__fond { animation:fondu 0.6s ease-out; }
+  .hero__fond { animation:fondu 0.6s ease-out; }
   @keyframes fondu { from { opacity:0; } to { opacity:1; } }
 }
 

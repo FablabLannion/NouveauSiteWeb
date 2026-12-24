@@ -14,23 +14,23 @@
     { img: 'atelier-enceinte', alt: 'Un jeune monte une enceinte en bois découpé au laser, sur un établi couvert de fils et de composants.' }
   ];
 
-  var hero = document.getElementById('hero-b');
-  var credit = document.getElementById('hero-b-credit');
+  var hero = document.getElementById('hero');
+  var credit = document.getElementById('hero-credit');
   if (!hero || !credit) return;
 
-  var CLE = 'essai-fond-precedent';
+  var CLE = 'accueil-fond-precedent';
   function lire() { try { return parseInt(localStorage.getItem(CLE), 10); } catch (e) { return NaN; } }
   function ecrire(i) { try { localStorage.setItem(CLE, String(i)); } catch (e) { /* stockage indisponible */ } }
 
   // L'image par défaut (FONDS[0]) est déjà dans le HTML : on la réutilise
-  var img = document.getElementById('hero-b-fond');
+  var img = document.getElementById('hero-fond');
   if (!img) return;
 
   function afficher(i) {
     var f = FONDS[i];
     ecrire(i);
     if (img.src.indexOf(f.img + '-') !== -1) return; // déjà affichée
-    img.className = 'hero-b__fond';
+    img.className = 'hero__fond';
     img.alt = f.alt;
     img.srcset = D + f.img + '-960.webp 960w, ' + D + f.img + '-1920.webp 1920w';
     img.sizes = '100vw';

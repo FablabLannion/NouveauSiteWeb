@@ -16,7 +16,8 @@ Disallow: /
 # comme OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
 # Claude-User) : autorisés
 User-agent: *
-Disallow:
+# Modèles à recopier dans les pages (fragments, pas des pages à indexer)
+Disallow: /modeles/
 
 # À ajouter quand le domaine final sera en place :
 # Sitemap: https://www.fablab-lannion.org/sitemap.xml
